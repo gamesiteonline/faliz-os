@@ -3,6 +3,7 @@ import {
   getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
   signInWithPopup,
   GoogleAuthProvider,
   GithubAuthProvider,
@@ -32,7 +33,7 @@ const fallback = {
   sha256: "c4b9868d52bbde6cb93f83bb0b0bfaf75b8402d22271a6b17fd9731ded39618e",
 };
 if (!firebaseConfig?.apiKey) {
-  msg("Add Firebase config in firebase-config.js before using admin login.");
+  msg("Account sign-in is not configured yet.");
 } else {
   const app = initializeApp(firebaseConfig),
     auth = getAuth(app),
@@ -45,14 +46,24 @@ if (!firebaseConfig?.apiKey) {
       e.code?.replace("auth/", "").replaceAll("-", " ") ||
         "Authentication failed",
     );
+  let signUpMode = false;
+  $("#signup-toggle").onclick = () => {
+    signUpMode = !signUpMode;
+    $("#email-submit").textContent = signUpMode
+      ? "Create account"
+      : "Log in with email";
+    $("#signup-toggle").textContent = signUpMode
+      ? "I already have an account"
+      : "Sign up with email";
+  };
   $("#email-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
-      await signInWithEmailAndPassword(
-        auth,
-        $("#email").value,
-        $("#password").value,
-      );
+      const email = $("#email").value;
+      const password = $("#password").value;
+      if (signUpMode)
+        await createUserWithEmailAndPassword(auth, email, password);
+      else await signInWithEmailAndPassword(auth, email, password);
     } catch (err) {
       fail(err);
     }
@@ -79,8 +90,7 @@ if (!firebaseConfig?.apiKey) {
       return;
     }
     if (!allow(user)) {
-      msg("This account is not on the admin allowlist.");
-      await signOut(auth);
+      window.location.replace("index.html");
       return;
     }
     $("#auth-panel").classList.add("hidden");
