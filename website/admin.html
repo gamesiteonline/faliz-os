@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FALIZ Admin</title>
+    <link rel="icon" href="faliz-app-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-body">
+    <nav class="nav">
+      <a class="brand" href="index.html"
+        ><img src="faliz-app-icon.png" alt="" /><span>FALIZ</span></a
+      ><span class="admin-badge">CONTROL CENTER</span>
+    </nav>
+    <main class="admin-main">
+      <section id="auth-panel" class="auth-panel">
+        <div class="eyebrow">PRIVATE ADMIN AREA</div>
+        <h1>Control the public site.</h1>
+        <p>
+          Sign in with an approved administrator account to edit release text
+          and download links.
+        </p>
+        <form id="email-form">
+          <input
+            id="email"
+            type="email"
+            placeholder="Admin email"
+            required
+          /><input
+            id="password"
+            type="password"
+            placeholder="Password"
+            required
+          /><button class="button primary wide" type="submit">
+            Sign in with email
+          </button>
+        </form>
+        <div class="or"><span>or continue with</span></div>
+        <div class="provider-row">
+          <button class="button secondary" id="google-login">Google</button
+          ><button class="button secondary" id="github-login">GitHub</button>
+        </div>
+        <p id="auth-message" class="form-message"></p>
+      </section>
+      <section id="dashboard" class="dashboard hidden">
+        <div class="dashboard-head">
+          <div>
+            <div class="eyebrow">AUTHENTICATED</div>
+            <h1>Release control.</h1>
+            <p id="signed-in-as"></p>
+          </div>
+          <button class="button secondary" id="sign-out">Sign out</button>
+        </div>
+        <form id="content-form" class="editor">
+          <label>Hero tagline<textarea id="heroCopy" rows="3"></textarea></label
+          ><label>ISO download URL<input id="isoUrl" type="url" /></label
+          ><label>Checksum URL<input id="checksumUrl" type="url" /></label
+          ><label>Boot-guide ZIP URL<input id="guideUrl" type="url" /></label
+          ><label>SHA-256 checksum<input id="sha256" type="text" /></label
+          ><button class="button primary" type="submit">
+            Save public site
+          </button>
+          <p id="save-message" class="form-message"></p>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>
