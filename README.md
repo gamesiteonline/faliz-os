@@ -127,6 +127,7 @@ The project remains an active engineering foundation. A dedicated graphical logi
 [![WhatsApp Channel](https://img.shields.io/badge/WhatsApp_Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/0029VbChyDUI1rcht5jajL3q)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/@gamesiteonline?si=2qKZs5YUptHS6cTd)
 [![Google Play Games](https://img.shields.io/badge/Google_Play_Games-01875F?style=for-the-badge&logo=googleplay&logoColor=white)](https://my.play/gamesiteonline)
+[![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://www.twitch.tv/gamesiteonlinetz)
 
 </div>
 
