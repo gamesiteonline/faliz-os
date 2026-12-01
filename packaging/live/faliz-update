@@ -58,6 +58,18 @@ check_update() {
   [ -n "$NOTES" ] && echo "Release notes: $NOTES"
   echo "Run: faliz-update --apply --confirm"
 }
+status_module() {
+  fetch_manifest
+  manifest_details
+  INSTALLED=$(current_version)
+  if [ "$VERSION" = "$INSTALLED" ]; then
+    printf '%s\n' '{"text":"•","class":"current","tooltip":"FALIZ is up to date"}'
+  elif [ -z "$BUNDLE_URL" ] || [ -z "$BUNDLE_SHA256" ] || [ "$BUNDLE_SHA256" = "PUBLISH_SHA256_AFTER_RELEASE_UPLOAD" ]; then
+    printf '%s\n' '{"text":"•","class":"pending","tooltip":"FALIZ update announced; bundle pending"}'
+  else
+    printf '%s\n' '{"text":"●","class":"available","tooltip":"FALIZ update available — click to review"}'
+  fi
+}
 validate_bundle() {
   need_cmd tar
   need_cmd sha256sum
@@ -121,6 +133,7 @@ rollback() {
 
 case "${1:-}" in
   --check) check_update ;;
+  --status) status_module ;;
   --apply) apply_update "$@" ;;
   --rollback) rollback "$@" ;;
   --packages)

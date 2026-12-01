@@ -9,7 +9,7 @@ test -f "$ROOT/packaging/wayland/faliz.desktop"
 test -f "$ROOT/packaging/wayland/sway.conf"
 test -f "$ROOT/packaging/live/com.faliz.OS.Settings.desktop"
 test -f "$ROOT/packaging/live/com.faliz.OS.Installer.desktop"
-for desktop in Files Store Notes Calculator Screenshot Monitor Media; do
+for desktop in Files Store Notes Calculator Screenshot Monitor Media Updater; do
   test -f "$ROOT/packaging/live/com.faliz.OS.${desktop}.desktop"
 done
 test -x "$ROOT/src/faliz-shell/faliz-app"

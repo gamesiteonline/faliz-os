@@ -64,7 +64,7 @@ Apply a published FALIZ component update only after reviewing the version and re
 sudo faliz-update --apply --confirm
 ```
 
-The updater verifies the bundle SHA-256 checksum, rejects archive paths outside the approved FALIZ component list, backs up replaced files under `/var/lib/faliz/backups/`, and supports rollback with `faliz-update --rollback VERSION`. Debian package updates remain a separate, explicit operation using `faliz-update --packages --check` and `faliz-update --packages --apply --confirm`. The ISO itself remains a fresh-install artifact; it is no longer the only way to receive FALIZ application and desktop changes.
+The updater verifies the bundle SHA-256 checksum, rejects archive paths outside the approved FALIZ component list, backs up replaced files under `/var/lib/faliz/backups/`, and supports rollback with `faliz-update --rollback VERSION`. In the desktop, a quiet Waybar update dot shows current, pending, or available state; clicking it opens **FALIZ Update Center** with concise live status such as `Downloading and verifying…` and `Update applied — loaded live. Reopen affected apps; no system restart required.` Debian package updates remain a separate, explicit operation using `faliz-update --packages --check` and `faliz-update --packages --apply --confirm`. The ISO itself remains a fresh-install artifact; it is no longer the only way to receive FALIZ application and desktop changes.
 
 Release maintainers can create a bundle with `scripts/create-update-bundle.sh VERSION`, upload the generated archive to a GitHub Release, and publish its checksum and asset URL in `updates/stable/manifest.json`.
 

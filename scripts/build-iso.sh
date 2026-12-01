@@ -29,7 +29,7 @@ chmod 0755 "$BUILD/config/hooks/9999-faliz-session-packages.chroot"
 cp "$ROOT/packaging/live/com.faliz.OS.Shell.desktop" "$BUILD/config/includes.chroot/usr/share/applications/com.faliz.OS.Shell.desktop"
 cp "$ROOT/packaging/live/com.faliz.OS.Settings.desktop" "$BUILD/config/includes.chroot/usr/share/applications/com.faliz.OS.Settings.desktop"
 cp "$ROOT/packaging/live/com.faliz.OS.Installer.desktop" "$BUILD/config/includes.chroot/usr/share/applications/com.faliz.OS.Installer.desktop"
-for desktop in Files Store Notes Calculator Screenshot Monitor Media; do
+for desktop in Files Store Notes Calculator Screenshot Monitor Media Updater; do
   cp "$ROOT/packaging/live/com.faliz.OS.${desktop}.desktop" "$BUILD/config/includes.chroot/usr/share/applications/com.faliz.OS.${desktop}.desktop"
 done
 cp "$ROOT/packaging/wayland/faliz.desktop" "$BUILD/config/includes.chroot/usr/share/wayland-sessions/faliz.desktop"

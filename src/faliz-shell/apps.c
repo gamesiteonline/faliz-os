@@ -20,7 +20,8 @@ typedef enum {
     APP_CALCULATOR,
     APP_SCREENSHOT,
     APP_MONITOR,
-    APP_MEDIA
+    APP_MEDIA,
+    APP_UPDATER
 } AppMode;
 
 typedef struct {
@@ -34,6 +35,8 @@ typedef struct {
     GtkWidget *calc_entry;
     GtkWidget *calc_result;
     GtkWidget *monitor_label;
+    GtkWidget *update_detail;
+    GtkWidget *update_apply_button;
     char *current_dir;
 } FalizApp;
 
@@ -383,6 +386,85 @@ static GtkWidget *build_media(FalizApp *app) {
     return box;
 }
 
+static void update_check_clicked(GtkButton *button, gpointer user_data) {
+    (void)button;
+    FalizApp *app = user_data;
+    GError *error = NULL;
+    char *output = NULL;
+    char *error_output = NULL;
+    gint exit_status = 1;
+    if (!g_spawn_command_line_sync("faliz-update --check", &output, &error_output, &exit_status, &error)) {
+        gtk_label_set_text(GTK_LABEL(app->update_detail), error ? error->message : "Could not reach the FALIZ update channel.");
+        gtk_widget_set_sensitive(app->update_apply_button, FALSE);
+        g_clear_error(&error);
+        g_free(output); g_free(error_output);
+        return;
+    }
+    const char *message = output && *output ? output : (error_output && *error_output ? error_output : "No update information was returned.");
+    gtk_label_set_text(GTK_LABEL(app->update_detail), message);
+    gboolean available = output && g_strstr_len(output, -1, "Update available:") != NULL;
+    gtk_widget_set_sensitive(app->update_apply_button, available && exit_status == 0);
+    status(app, available ? "Update ready to install." : "Update check complete.");
+    g_free(output); g_free(error_output);
+}
+
+static void update_process_done(GObject *source, GAsyncResult *result, gpointer user_data) {
+    GSubprocess *process = G_SUBPROCESS(source);
+    FalizApp *app = user_data;
+    GError *error = NULL;
+    gboolean finished = g_subprocess_wait_finish(process, result, &error);
+    if (finished && g_subprocess_get_successful(process)) {
+        gtk_label_set_text(GTK_LABEL(app->update_detail), "Update applied — loaded live. Reopen affected apps; no system restart required.");
+        status(app, "Update applied — no restart required.");
+        gtk_widget_set_sensitive(app->update_apply_button, FALSE);
+    } else {
+        gtk_label_set_text(GTK_LABEL(app->update_detail), error ? error->message : "The update was not applied. Your current files are unchanged.");
+        status(app, "Update failed safely. No system restart was requested.");
+        g_clear_error(&error);
+    }
+    g_object_unref(process);
+}
+
+static void update_apply_clicked(GtkButton *button, gpointer user_data) {
+    (void)button;
+    FalizApp *app = user_data;
+    const char *argv[] = {"pkexec", "faliz-update", "--apply", "--confirm", NULL};
+    GError *error = NULL;
+    GSubprocess *process = g_subprocess_newv(argv, G_SUBPROCESS_FLAGS_STDOUT_PIPE | G_SUBPROCESS_FLAGS_STDERR_PIPE, &error);
+    if (!process) {
+        status(app, error ? error->message : "Could not start the update.");
+        g_clear_error(&error);
+        return;
+    }
+    gtk_label_set_text(GTK_LABEL(app->update_detail), "Downloading and verifying the FALIZ component bundle…");
+    status(app, "Transfer active — FALIZ is preparing the update.");
+    gtk_widget_set_sensitive(app->update_apply_button, FALSE);
+    g_subprocess_wait_async(process, NULL, update_process_done, app);
+}
+
+static GtkWidget *build_updater(FalizApp *app) {
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 14);
+    gtk_box_append(GTK_BOX(box), heading("FALIZ Update Center", "A quiet, live-loading update experience. Check once, review the release, and apply only when you choose."));
+    GtkWidget *card = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+    gtk_widget_add_css_class(card, "update-card");
+    gtk_widget_set_margin_top(card, 10); gtk_widget_set_margin_bottom(card, 10);
+    gtk_widget_set_margin_start(card, 12); gtk_widget_set_margin_end(card, 12);
+    app->update_detail = gtk_label_new("Checking the FALIZ channel…");
+    gtk_label_set_wrap(GTK_LABEL(app->update_detail), TRUE);
+    gtk_label_set_xalign(GTK_LABEL(app->update_detail), 0);
+    gtk_box_append(GTK_BOX(card), app->update_detail);
+    gtk_box_append(GTK_BOX(box), card);
+    GtkWidget *actions = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_box_append(GTK_BOX(actions), button("Check for updates", G_CALLBACK(update_check_clicked), app));
+    app->update_apply_button = button("Apply update", G_CALLBACK(update_apply_clicked), app);
+    gtk_widget_add_css_class(app->update_apply_button, "suggested-action");
+    gtk_widget_set_sensitive(app->update_apply_button, FALSE);
+    gtk_box_append(GTK_BOX(actions), app->update_apply_button);
+    gtk_box_append(GTK_BOX(box), actions);
+    update_check_clicked(NULL, app);
+    return box;
+}
+
 static AppMode mode_from_args(int argc, char **argv) {
     const char *mode = argc > 2 && g_str_equal(argv[1], "--app") ? argv[2] : "files";
     if (g_str_equal(mode, "store")) return APP_STORE;
@@ -391,6 +473,7 @@ static AppMode mode_from_args(int argc, char **argv) {
     if (g_str_equal(mode, "screenshot")) return APP_SCREENSHOT;
     if (g_str_equal(mode, "monitor")) return APP_MONITOR;
     if (g_str_equal(mode, "media")) return APP_MEDIA;
+    if (g_str_equal(mode, "updater")) return APP_UPDATER;
     return APP_FILES;
 }
 
@@ -402,6 +485,7 @@ static const char *mode_title(AppMode mode) {
         case APP_SCREENSHOT: return "FALIZ Screenshot";
         case APP_MONITOR: return "FALIZ System Monitor";
         case APP_MEDIA: return "FALIZ Media Player";
+        case APP_UPDATER: return "FALIZ Update Center";
         default: return "FALIZ Files";
     }
 }
@@ -428,6 +512,7 @@ static void activate(GApplication *application, gpointer user_data) {
         case APP_SCREENSHOT: content = build_screenshot(app); break;
         case APP_MONITOR: content = build_monitor(app); break;
         case APP_MEDIA: content = build_media(app); break;
+        case APP_UPDATER: content = build_updater(app); break;
         default: content = build_files(app); break;
     }
     gtk_box_append(GTK_BOX(app->body), content);

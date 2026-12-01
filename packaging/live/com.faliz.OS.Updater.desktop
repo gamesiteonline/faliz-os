@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=FALIZ Update Center
+Comment=Check, review, and apply FALIZ updates without reinstalling the ISO
+Exec=/usr/local/bin/faliz-app --app updater
+Icon=software-update-available
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true

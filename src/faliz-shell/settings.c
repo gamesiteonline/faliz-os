@@ -124,6 +124,7 @@ static void activate(GApplication *application, gpointer user_data) {
         "FALIZ System Monitor — live load, memory, and storage metrics",
         "FALIZ Software Store — safe package catalog hand-off",
         "FALIZ Media Player — VLC-backed local and stream playback",
+        "FALIZ Update Center — live component updates without ISO reinstall",
     };
     for (guint i = 0; i < G_N_ELEMENTS(native_app_list); i++) {
         AdwActionRow *row = ADW_ACTION_ROW(adw_action_row_new());

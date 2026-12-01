@@ -105,6 +105,11 @@ static void launch_media(GtkButton *button, gpointer user_data) {
     launch_command(user_data, "faliz-app --app media", "FALIZ Media Player");
 }
 
+static void launch_updater(GtkButton *button, gpointer user_data) {
+    (void)button;
+    launch_command(user_data, "faliz-app --app updater", "FALIZ Update Center");
+}
+
 static void launch_archive(GtkButton *button, gpointer user_data) {
     (void)button;
     launch_command(user_data, "file-roller", "Archive Manager");
@@ -195,6 +200,7 @@ static GtkWidget *build_launcher(FalizShell *shell) {
     gtk_box_append(GTK_BOX(box), app_button("FALIZ Screenshot", "camera-photo-symbolic", G_CALLBACK(launch_screenshot), shell));
     gtk_box_append(GTK_BOX(box), app_button("FALIZ Software Store", "system-software-install-symbolic", G_CALLBACK(launch_store), shell));
     gtk_box_append(GTK_BOX(box), app_button("FALIZ Media Player", "multimedia-player-symbolic", G_CALLBACK(launch_media), shell));
+    gtk_box_append(GTK_BOX(box), app_button("FALIZ Update Center", "software-update-available-symbolic", G_CALLBACK(launch_updater), shell));
     gtk_box_append(GTK_BOX(box), app_button("Archive Manager", "package-x-generic-symbolic", G_CALLBACK(launch_archive), shell));
     gtk_box_append(GTK_BOX(box), app_button("Document Viewer", "x-office-document-symbolic", G_CALLBACK(launch_documents), shell));
     gtk_box_append(GTK_BOX(box), app_button("Image Viewer", "image-x-generic-symbolic", G_CALLBACK(launch_images), shell));

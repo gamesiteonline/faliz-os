@@ -4,7 +4,7 @@
   "height": 34,
   "modules-left": ["sway/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": ["network", "pulseaudio", "battery", "tray", "custom/lock", "custom/power"],
+  "modules-right": ["network", "pulseaudio", "battery", "custom/updates", "tray", "custom/lock", "custom/power"],
   "sway/workspaces": {
     "disable-scroll": true,
     "all-outputs": true,
@@ -14,6 +14,7 @@
   "network": { "format-wifi": "  {essid}", "format-ethernet": "󰈀  {ifname}", "format-disconnected": "󰤭  Offline", "tooltip-format": "{ifname}: {ipaddr}/{cidr}" },
   "pulseaudio": { "format": "{icon}  {volume}%", "format-muted": "󰝟  Muted", "format-icons": ["󰕿", "󰖀", "󰕾"], "on-click": "pavucontrol" },
   "battery": { "format": "{icon}  {capacity}%", "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"] },
+  "custom/updates": { "exec": "faliz-update --status", "return-type": "json", "interval": 300, "on-click": "faliz-app --app updater", "on-click-right": "faliz-update --check", "signal": 8 },
   "tray": { "spacing": 8 },
   "custom/lock": { "format": "󰌾", "tooltip": true, "tooltip-format": "Lock screen", "on-click": "faliz-lock" },
   "custom/power": { "format": "⏻", "tooltip": true, "tooltip-format": "Power options", "on-click": "systemctl poweroff" }
