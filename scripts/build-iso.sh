@@ -10,7 +10,7 @@ mkdir -p "$DIST"
 for tool in lb debootstrap xorriso cpio isohybrid; do command -v "$tool" >/dev/null || { echo "missing required tool: $tool" >&2; exit 1; }; done
 (cd "$ROOT/src/faliz-shell" && make)
 rm -rf "$BUILD"
-mkdir -p "$BUILD/config/package-lists" "$BUILD/config/hooks" "$BUILD/config/includes.chroot/usr/bin" "$BUILD/config/includes.chroot/usr/local/bin" "$BUILD/config/includes.chroot/usr/share/applications" "$BUILD/config/includes.chroot/usr/share/icons/hicolor/2048x2048/apps" "$BUILD/config/includes.chroot/etc/faliz" "$BUILD/config/includes.chroot/etc/systemd/user" "$BUILD/config/includes.chroot/etc/profile.d" "$BUILD/config/includes.chroot/etc/sway" "$BUILD/config/includes.chroot/etc/waybar" "$BUILD/config/includes.chroot/usr/share/wayland-sessions" "$BUILD/config/includes.chroot/usr/share/faliz"
+mkdir -p "$BUILD/config/package-lists" "$BUILD/config/hooks" "$BUILD/config/includes.chroot/usr/bin" "$BUILD/config/includes.chroot/usr/local/bin" "$BUILD/config/includes.chroot/usr/share/applications" "$BUILD/config/includes.chroot/usr/share/icons/hicolor/2048x2048/apps" "$BUILD/config/includes.chroot/etc/faliz" "$BUILD/config/includes.chroot/etc/systemd/user" "$BUILD/config/includes.chroot/etc/profile.d" "$BUILD/config/includes.chroot/etc/sway" "$BUILD/config/includes.chroot/etc/waybar" "$BUILD/config/includes.chroot/etc/greetd" "$BUILD/config/includes.chroot/usr/share/wayland-sessions" "$BUILD/config/includes.chroot/usr/share/faliz"
 printf '%s\n' "$BUILD_VERSION" > "$BUILD/config/includes.chroot/etc/faliz/build-id"
 cp "$ROOT/src/faliz-shell/faliz-shell" "$BUILD/config/includes.chroot/usr/local/bin/faliz-shell"
 cp "$ROOT/src/faliz-shell/faliz-settings" "$BUILD/config/includes.chroot/usr/local/bin/faliz-settings"
@@ -34,6 +34,7 @@ for desktop in Files Store Notes Calculator Screenshot Monitor Media Updater; do
 done
 cp "$ROOT/packaging/wayland/faliz.desktop" "$BUILD/config/includes.chroot/usr/share/wayland-sessions/faliz.desktop"
 cp "$ROOT/packaging/wayland/sway.conf" "$BUILD/config/includes.chroot/etc/sway/config"
+cp "$ROOT/packaging/wayland/greetd.toml" "$BUILD/config/includes.chroot/etc/greetd/config.toml"
 cp "$ROOT/packaging/wayland/waybar.jsonc" "$BUILD/config/includes.chroot/etc/waybar/config"
 cp "$ROOT/packaging/wayland/waybar.css" "$BUILD/config/includes.chroot/etc/waybar/style.css"
 cp "$ROOT/packaging/wayland/faliz-session-autostart" "$BUILD/config/includes.chroot/usr/local/bin/faliz-session-autostart"
@@ -48,7 +49,10 @@ mkdir -p "$BUILD/config/bootloaders/isolinux"
 cp -a /usr/share/live/build/bootloaders/isolinux/. "$BUILD/config/bootloaders/isolinux/"
 rm -f "$BUILD/config/bootloaders/isolinux/isolinux.bin" "$BUILD/config/bootloaders/isolinux/vesamenu.c32"
 cp /usr/lib/ISOLINUX/isolinux.bin "$BUILD/config/bootloaders/isolinux/isolinux.bin"
-cp /usr/lib/syslinux/modules/bios/vesamenu.c32 "$BUILD/config/bootloaders/isolinux/vesamenu.c32"
+# Keep the loader and every BIOS .c32 dependency together. Debian's
+# live-build template may omit ldlinux.c32, causing ISOLINUX to stop with
+# "Failed to load ldlinux.c32" in firmware or QEMU.
+cp /usr/lib/syslinux/modules/bios/*.c32 "$BUILD/config/bootloaders/isolinux/"
 python3 - "$ROOT/branding/faliz-app-icon.png" "$BUILD/config/bootloaders/isolinux/splash.png" <<'PY'
 from pathlib import Path
 import sys

@@ -4,3 +4,9 @@ set -eu
 # live-build installs temporary ISO tooling late in the build and may run
 # autoremove. Keep the actual FALIZ desktop session packages manual.
 apt-mark manual sway swaybg mako-notifier xdg-desktop-portal-gtk dbus-user-session policykit-1 flatpak
+
+# live-build does not always run package post-install enablement in the final
+# image. Make the graphical live session deterministic instead of falling back
+# to the automatic tty login.
+mkdir -p /etc/systemd/system/graphical.target.wants
+ln -sf /lib/systemd/system/greetd.service /etc/systemd/system/graphical.target.wants/greetd.service

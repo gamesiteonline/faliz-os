@@ -7,6 +7,7 @@ libgtk-4-1
 libadwaita-1-0
 xwayland
 wayland-protocols
+greetd
 kgx
 nautilus
 adwaita-icon-theme
