@@ -1,22 +1,24 @@
 # FALIZ OS website
 
-This folder contains the public FALIZ OS download page and the protected `admin.html` control center. The public page works immediately with the BUILD 04.2 GitHub release fallback links. Firebase adds editable content and authentication.
+This folder contains the public FALIZ OS download page and the protected `admin.html` control center. The site is deployed to Firebase project `faliz-os` at https://faliz-os.web.app/.
 
-## One-time Firebase setup
+## Public and private pages
 
-1. Create or select a Firebase project, for example `faliz-os`.
-2. Register a Web App and copy its config into `firebase-config.js`.
-3. In Authentication, enable Email/Password and Google. Enable GitHub after creating a GitHub OAuth app and adding its client ID/secret in Firebase Authentication.
-4. Create a Firestore database.
-5. Replace `admin@example.com` in both `firebase-config.js` and `firestore.rules` with the real admin email. Create that user in Firebase Authentication.
-6. Run `npx firebase-tools login` once, then `npx firebase-tools use <project-id>`.
+The public download page is `https://faliz-os.web.app/`. The control center is `https://faliz-os.web.app/admin.html`. The control center shell is public, but the editing dashboard appears only after Firebase authenticates an account whose email is listed in `firebase-config.js`; Firestore rules enforce the same allowlist on writes.
+
+## One-time Firebase Authentication setup
+
+In [Firebase Console](https://console.firebase.google.com/project/faliz-os/overview), open Authentication → Sign-in method and enable Email/Password and Google. The page already contains both buttons. To enable GitHub, create a GitHub OAuth App, set its callback URL to the Firebase-provided OAuth redirect URL, and add the GitHub client ID and secret in the Firebase GitHub provider settings. The admin allowlist currently contains `12345678demox@gmail.com`; change it in both `firebase-config.js` and `firestore.rules` if a different administrator should control the site.
+
+Firestore is deployed with public reads for the release document and writes restricted to the allowlisted authenticated admin email. The first email/password admin account must be created in Firebase Authentication; Google login can use the allowlisted Google account after Google sign-in is enabled.
 
 ## Deploy
 
-From this directory:
+From this directory, after Firebase CLI login:
 
 ```bash
+npx firebase-tools use faliz-os
 npx firebase-tools deploy --only hosting,firestore
 ```
 
-The public page is `https://<project-id>.web.app/`. The admin page is `https://<project-id>.web.app/admin.html`; it remains locked until an approved admin authenticates.
+The current release is configured with the BUILD 04.2 ISO, checksum, and ten-image boot-guide ZIP links. The admin editor can update those URLs, the SHA-256 value, and the hero tagline without rebuilding the site.
