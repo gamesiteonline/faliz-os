@@ -5,6 +5,10 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  setPersistence,
+  browserLocalPersistence,
   GoogleAuthProvider,
   GithubAuthProvider,
   signOut,
@@ -46,6 +50,16 @@ if (!firebaseConfig?.apiKey) {
       e.code?.replace("auth/", "").replaceAll("-", " ") ||
         "Authentication failed",
     );
+  const authReady = setPersistence(auth, browserLocalPersistence).catch(
+    () => {},
+  );
+  getRedirectResult(auth).catch(fail);
+  const signInWithProvider = async (provider) => {
+    await authReady;
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (mobile) return signInWithRedirect(auth, provider);
+    return signInWithPopup(auth, provider);
+  };
   let signUpMode = false;
   $("#signup-toggle").onclick = () => {
     signUpMode = !signUpMode;
@@ -70,14 +84,14 @@ if (!firebaseConfig?.apiKey) {
   });
   $("#google-login").onclick = async () => {
     try {
-      await signInWithPopup(auth, new GoogleAuthProvider());
+      await signInWithProvider(new GoogleAuthProvider());
     } catch (e) {
       fail(e);
     }
   };
   $("#github-login").onclick = async () => {
     try {
-      await signInWithPopup(auth, new GithubAuthProvider());
+      await signInWithProvider(new GithubAuthProvider());
     } catch (e) {
       fail(e);
     }
