@@ -8,6 +8,7 @@ import {
   signInWithRedirect,
   getRedirectResult,
   setPersistence,
+  indexedDBLocalPersistence,
   browserLocalPersistence,
   GoogleAuthProvider,
   GithubAuthProvider,
@@ -50,10 +51,10 @@ if (!firebaseConfig?.apiKey) {
       e.code?.replace("auth/", "").replaceAll("-", " ") ||
         "Authentication failed",
     );
-  const authReady = setPersistence(auth, browserLocalPersistence).catch(
-    () => {},
+  const authReady = setPersistence(auth, indexedDBLocalPersistence).catch(() =>
+    setPersistence(auth, browserLocalPersistence),
   );
-  getRedirectResult(auth).catch(fail);
+  authReady.then(() => getRedirectResult(auth)).catch(fail);
   const signInWithProvider = async (provider) => {
     await authReady;
     const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
