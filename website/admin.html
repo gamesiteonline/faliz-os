@@ -49,22 +49,43 @@
         <div class="dashboard-head">
           <div>
             <div class="eyebrow">SIGNED IN</div>
-            <h1>Release settings.</h1>
-            <p id="signed-in-as"></p>
+            <h1>Your FALIZ profile.</h1>
+            <p>Manage your session and continue to FALIZ.</p>
           </div>
-          <button class="button secondary" id="sign-out">Sign out</button>
+          <button class="button secondary" id="sign-out">Log out</button>
         </div>
-        <form id="content-form" class="editor">
-          <label
-            >Hero tagline<textarea id="heroCopy" rows="3"></textarea>
-          </label>
-          <label>ISO download URL<input id="isoUrl" type="url" /></label>
-          <label>Checksum URL<input id="checksumUrl" type="url" /></label>
-          <label>Boot-guide ZIP URL<input id="guideUrl" type="url" /></label>
-          <label>SHA-256 checksum<input id="sha256" type="text" /></label>
-          <button class="button primary" type="submit">Save public site</button>
-          <p id="save-message" class="form-message"></p>
-        </form>
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">F</div>
+          <div>
+            <div class="profile-label">PROFILE</div>
+            <h2 id="profile-name">FALIZ user</h2>
+            <p id="profile-email"></p>
+            <p id="profile-provider" class="profile-provider"></p>
+          </div>
+        </div>
+        <div id="member-note" class="member-note hidden">
+          <p>
+            Your account is signed in. Visit the public site to explore FALIZ.
+          </p>
+          <a class="button primary" href="index.html">Open public site</a>
+        </div>
+        <section id="editor-section" class="editor-section hidden">
+          <div class="eyebrow">RELEASE CONTENT</div>
+          <h2>Release settings.</h2>
+          <form id="content-form" class="editor">
+            <label
+              >Hero tagline<textarea id="heroCopy" rows="3"></textarea>
+            </label>
+            <label>ISO download URL<input id="isoUrl" type="url" /></label>
+            <label>Checksum URL<input id="checksumUrl" type="url" /></label>
+            <label>Boot-guide ZIP URL<input id="guideUrl" type="url" /></label>
+            <label>SHA-256 checksum<input id="sha256" type="text" /></label>
+            <button class="button primary" type="submit">
+              Save public site
+            </button>
+            <p id="save-message" class="form-message"></p>
+          </form>
+        </section>
       </section>
     </main>
     <script type="module" src="admin.js"></script>

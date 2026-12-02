@@ -103,13 +103,30 @@ if (!firebaseConfig?.apiKey) {
       $("#dashboard").classList.add("hidden");
       return;
     }
-    if (!allow(user)) {
-      window.location.replace("index.html");
-      return;
-    }
     $("#auth-panel").classList.add("hidden");
     $("#dashboard").classList.remove("hidden");
-    $("#signed-in-as").textContent = `Signed in as ${user.email}`;
+    const name = user.displayName || user.email?.split("@")[0] || "FALIZ user";
+    const initials = name
+      .split(/\s+/)
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+    $("#profile-name").textContent = name;
+    $("#profile-email").textContent = user.email || "Email unavailable";
+    $("#profile-provider").textContent = `Signed in with ${
+      user.providerData[0]?.providerId?.replace("password", "email") ||
+      "FALIZ account"
+    }`;
+    $("#profile-avatar").textContent = initials || "F";
+    if (user.photoURL) {
+      $("#profile-avatar").style.backgroundImage = `url("${user.photoURL}")`;
+      $("#profile-avatar").classList.add("has-photo");
+    }
+    const approved = allow(user);
+    $("#editor-section").classList.toggle("hidden", !approved);
+    $("#member-note").classList.toggle("hidden", approved);
+    if (!approved) return;
     let data = fallback;
     const snap = await getDoc(doc(db, "siteContent", "home"));
     if (snap.exists()) data = { ...data, ...snap.data() };

@@ -443,6 +443,78 @@ label {
   gap: 20px;
   align-items: start;
 }
+.dashboard-head h1 {
+  max-width: 520px;
+}
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #0d1019;
+}
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #10121a;
+  background: linear-gradient(135deg, var(--cyan), var(--green));
+  background-position: center;
+  background-size: cover;
+  font-size: 22px;
+  font-weight: 850;
+}
+.profile-avatar.has-photo {
+  color: transparent;
+}
+.profile-label {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.profile-card h2 {
+  margin: 3px 0 0;
+  font-size: 22px;
+}
+.profile-card p {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+.profile-provider {
+  font-size: 12px;
+}
+.member-note {
+  display: grid;
+  gap: 15px;
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid #423a62;
+  border-radius: 18px;
+  background: #151225;
+}
+.member-note p {
+  margin: 0;
+}
+.member-note .button {
+  justify-self: start;
+}
+.editor-section {
+  margin-top: 38px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.editor-section h2 {
+  margin: 8px 0 0;
+  font-size: 28px;
+  letter-spacing: -1px;
+}
 .hidden {
   display: none;
 }
@@ -475,5 +547,14 @@ label {
   }
   .release-stats strong {
     font-size: 14px;
+  }
+  .dashboard-head {
+    display: block;
+  }
+  .dashboard-head .button {
+    margin-top: 18px;
+  }
+  .profile-card {
+    align-items: flex-start;
   }
 }
