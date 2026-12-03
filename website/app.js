@@ -5,33 +5,40 @@ import {
   getDoc,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
+import { DEFAULT_CONTENT, sanitizeContent } from "./site-content.js";
 
-const fallback = {
-  heroCopy:
-    "A focused Debian-based live desktop built around clarity, control, and a polished Wayland experience.",
-  isoUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso",
-  checksumUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso.sha256",
-  guideUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04.2-boot-guide.zip",
-  sha256: "c4b9868d52bbde6cb93f83bb0b0bfaf75b8402d22271a6b17fd9731ded39618e",
-};
-function apply(c) {
-  document.querySelector("#hero-copy").textContent = c.heroCopy;
-  for (const id of ["hero-download", "release-download"])
-    document.querySelector("#" + id).href = c.isoUrl;
-  document.querySelector("#checksum-link").href = c.checksumUrl;
-  document.querySelector("#guide-download").href = c.guideUrl;
-  document.querySelector("#checksum").textContent = c.sha256;
+const $ = (selector) => document.querySelector(selector);
+
+function render(content) {
+  $("#hero-copy").textContent = content.heroCopy;
+  $("#hero-download").href = content.isoUrl;
+  $("#release-download").href = content.isoUrl;
+  $("#checksum-link").href = content.checksumUrl;
+  $("#guide-download").href = content.guideUrl;
+  $("#checksum").textContent = content.sha256;
 }
-apply(fallback);
+
+render(DEFAULT_CONTENT);
+
 if (firebaseConfig?.apiKey) {
   try {
     const db = getFirestore(initializeApp(firebaseConfig));
     const snap = await getDoc(doc(db, "siteContent", "home"));
-    if (snap.exists()) apply({ ...fallback, ...snap.data() });
-  } catch (e) {
-    console.info("Using release fallback", e.message);
+    if (snap.exists()) render(sanitizeContent(snap.data()));
+  } catch (error) {
+    // The page keeps working with the built-in release details.
+    console.info("Showing built-in release details.", error?.code || "");
   }
 }
+
+const copyButton = $("#copy-checksum");
+copyButton?.addEventListener("click", async () => {
+  const value = $("#checksum").textContent.trim();
+  try {
+    await navigator.clipboard.writeText(value);
+    copyButton.textContent = "Copied";
+  } catch {
+    copyButton.textContent = "Copy failed";
+  }
+  setTimeout(() => (copyButton.textContent = "Copy hash"), 1800);
+});

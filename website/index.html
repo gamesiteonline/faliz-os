@@ -3,98 +3,185 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FALIZ OS — A focused desktop for everyone</title>
+    <title>FALIZ OS: a focused desktop, live from USB</title>
     <meta
       name="description"
-      content="Download FALIZ OS BUILD 04.2, verify the ISO, and boot it safely from USB."
+      content="Download FALIZ OS build 04.2, verify the ISO checksum, and boot it safely from a USB drive."
     />
-    <link rel="icon" href="faliz-app-icon.png" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080d" />
+    <link rel="icon" href="faliz-app-icon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="ambient ambient-a"></div>
-    <div class="ambient ambient-b"></div>
-    <nav class="nav">
-      <a class="brand" href="/"
-        ><img src="faliz-app-icon.png" alt="FALIZ logo" /><span>FALIZ</span></a
-      >
-      <div class="nav-links">
-        <a href="#download">Download</a><a href="#verify">Verify</a
-        ><a href="#guide">Boot guide</a
-        ><a class="admin-link" href="admin.html">Log in</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="FALIZ home">
+          <img src="faliz-app-icon.png" alt="" width="32" height="32" />
+          <span>FALIZ</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#download">Download</a>
+          <a href="#verify">Verify</a>
+          <a href="#guide">Boot guide</a>
+          <a class="nav-account" href="admin.html">Sign in</a>
+        </nav>
       </div>
-    </nav>
-    <main>
+    </header>
+
+    <main id="main">
       <section class="hero">
-        <div class="eyebrow">BUILD 04.2 / v0.4.2</div>
-        <h1>Desktop computing,<br /><em>with intent.</em></h1>
-        <p class="lede" id="hero-copy">
-          A focused Debian-based live desktop built around clarity, control, and
-          a polished Wayland experience.
-        </p>
-        <div class="hero-actions">
-          <a
-            class="button primary"
-            id="hero-download"
-            href="https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso"
-            >Download ISO <span>↗</span></a
-          ><a class="button secondary" href="#verify">How to verify</a>
-        </div>
-        <p class="micro">
-          amd64 · Debian Bookworm · live USB · no installation required to try
-        </p>
-      </section>
-      <section class="release-card" id="download">
-        <div class="release-top">
-          <div>
-            <span class="status-dot"></span><span>Latest stable release</span>
+        <div class="hero-copy">
+          <p class="kicker">
+            <span class="status-dot" aria-hidden="true"></span>
+            Build 04.2 · v0.4.2 is the latest stable release
+          </p>
+          <h1>Desktop computing, with intent.</h1>
+          <p class="lede" id="hero-copy">
+            A focused Debian-based live desktop built around clarity, control,
+            and a polished Wayland experience.
+          </p>
+          <div class="actions">
+            <a
+              class="button primary"
+              id="hero-download"
+              href="https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso"
+              rel="noopener"
+              >Download ISO</a
+            >
+            <a class="button ghost" href="#verify">How to verify</a>
           </div>
-          <span class="mono">FALIZ-04.2</span>
+          <p class="meta">
+            amd64 · Debian Bookworm · runs live from USB · nothing installed
+          </p>
         </div>
-        <h2>Everything you need to start.</h2>
-        <p>
-          Boot FALIZ from a USB drive, explore the desktop, test your hardware,
-          and decide when you are ready to install.
-        </p>
-        <div class="release-stats">
-          <div><strong>1.5 GB</strong><span>ISO size</span></div>
-          <div><strong>x86_64</strong><span>architecture</span></div>
-          <div><strong>SHA-256</strong><span>verified download</span></div>
+
+        <div class="desk" aria-hidden="true">
+          <div class="desk-menubar">
+            <span class="desk-brand">FALIZ</span>
+            <span class="desk-menu-items"
+              >Files &nbsp; Terminal &nbsp; View</span
+            >
+            <span class="desk-clock">09:41</span>
+          </div>
+          <div class="desk-stage">
+            <div class="window window-files">
+              <div class="window-bar">
+                <i></i><i></i><i></i><span>Downloads</span>
+              </div>
+              <ul class="file-list">
+                <li>
+                  <b class="file-icon iso"></b
+                  >faliz-os-build-04-live-amd64.iso<em>1.5 GB</em>
+                </li>
+                <li>
+                  <b class="file-icon sum"></b
+                  >faliz-os-build-04-live-amd64.iso.sha256<em>97 B</em>
+                </li>
+                <li>
+                  <b class="file-icon zip"></b
+                  >faliz-os-build-04.2-boot-guide.zip<em>10 pages</em>
+                </li>
+              </ul>
+            </div>
+            <div class="window window-term">
+              <div class="window-bar">
+                <i></i><i></i><i></i><span>Terminal</span>
+              </div>
+              <pre><code><span class="prompt">$</span> sha256sum -c faliz-os-build-04-live-amd64.iso.sha256
+faliz-os-build-04-live-amd64.iso: <span class="ok">OK</span>
+
+<span class="prompt">$</span> lsblk -d -o NAME,SIZE,MODEL
+sdb   14.9G  USB Flash Drive</code></pre>
+            </div>
+            <div class="dock">
+              <span></span><span></span><span class="active"></span><span></span
+              ><span></span>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <section class="release" id="download" aria-labelledby="release-title">
+        <div class="section-intro">
+          <h2 id="release-title">Everything you need to start.</h2>
+          <p>
+            Boot FALIZ from a USB drive, explore the desktop, test your
+            hardware, and decide when you are ready to install.
+          </p>
+        </div>
+        <dl class="spec">
+          <div>
+            <dt>Version</dt>
+            <dd>0.4.2 · Build 04.2</dd>
+          </div>
+          <div>
+            <dt>Base</dt>
+            <dd>Debian Bookworm</dd>
+          </div>
+          <div>
+            <dt>Architecture</dt>
+            <dd>x86_64 (amd64)</dd>
+          </div>
+          <div>
+            <dt>Image size</dt>
+            <dd>1.5 GB</dd>
+          </div>
+          <div>
+            <dt>Format</dt>
+            <dd>Live ISO for USB</dd>
+          </div>
+        </dl>
         <a
           class="button primary wide"
           id="release-download"
           href="https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso"
-          >Download FALIZ OS <span>↓</span></a
+          rel="noopener"
+          >Download FALIZ OS</a
         >
       </section>
-      <section class="split" id="verify">
-        <div>
-          <div class="eyebrow">01 — TRUST THE FILE</div>
-          <h2>Verify before you write.</h2>
+
+      <section class="verify" id="verify" aria-labelledby="verify-title">
+        <div class="section-intro">
+          <h2 id="verify-title">Check the file before you write it.</h2>
           <p>
-            Use the published SHA-256 value to confirm that the ISO downloaded
-            correctly before preparing a USB drive.
+            Compare the SHA-256 value below with your download. A mismatch means
+            the file is incomplete or changed, so download it again.
           </p>
         </div>
-        <div class="code-card">
-          <div class="code-label">SHA-256</div>
+        <div class="checksum">
+          <div class="checksum-head">
+            <span>SHA-256</span>
+            <button class="copy-button" id="copy-checksum" type="button">
+              Copy hash
+            </button>
+          </div>
           <code id="checksum"
             >c4b9868d52bbde6cb93f83bb0b0bfaf75b8402d22271a6b17fd9731ded39618e</code
-          ><a
+          >
+          <a
             id="checksum-link"
             href="https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso.sha256"
-            >Download checksum file ↗</a
+            rel="noopener"
+            >Download the checksum file</a
           >
         </div>
       </section>
-      <section class="guide" id="guide">
-        <div class="eyebrow">02 — START SAFELY</div>
+
+      <section class="guide" id="guide" aria-labelledby="guide-title">
         <div class="guide-head">
           <div>
-            <h2>From download to desktop.</h2>
+            <h2 id="guide-title">From download to desktop.</h2>
             <p>
-              Our ten-step visual guide covers Rufus, Ventoy, firmware boot
+              The ten-step visual guide covers Rufus, Ventoy, firmware boot
               menus, live testing, and safe installation decisions.
             </p>
           </div>
@@ -102,82 +189,120 @@
             class="button secondary"
             id="guide-download"
             href="https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04.2-boot-guide.zip"
-            >Get the 10-step guide ↗</a
+            rel="noopener"
+            >Get the 10-step guide</a
           >
         </div>
-        <div class="steps">
-          <span>01 Download</span><span>02 Verify</span><span>03 USB</span
-          ><span>04 Boot</span><span>05 Explore</span>
-        </div>
+        <ol class="steps">
+          <li>
+            <strong>Download</strong
+            ><span>Save the ISO and checksum file.</span>
+          </li>
+          <li>
+            <strong>Verify</strong><span>Confirm the SHA-256 matches.</span>
+          </li>
+          <li>
+            <strong>Write</strong
+            ><span>Flash the ISO to a USB drive with Rufus or Ventoy.</span>
+          </li>
+          <li>
+            <strong>Boot</strong
+            ><span>Pick the USB in your firmware boot menu.</span>
+          </li>
+          <li>
+            <strong>Explore</strong
+            ><span>Test hardware and decide about installing.</span>
+          </li>
+        </ol>
       </section>
-      <section class="note">
-        <span class="note-icon">!</span>
-        <div>
-          <strong>Live first. Install later.</strong>
-          <p>
-            The live session is designed for testing. Back up your data and
-            review the disk selection carefully before any real installation.
-          </p>
-        </div>
-      </section>
-      <section class="socials" aria-labelledby="social-title">
-        <div class="eyebrow">FOLLOW THE BUILDER</div>
-        <h2 id="social-title">Stay close to FALIZ.</h2>
-        <div class="social-links">
-          <a
-            href="https://www.threads.com/@ard.sing"
-            target="_blank"
-            rel="noreferrer"
-            >Threads <span>↗</span></a
-          >
-          <a
-            href="https://www.reddit.com/u/gamesiteonline"
-            target="_blank"
-            rel="noreferrer"
-            >Reddit <span>↗</span></a
-          >
-          <a
-            href="https://www.instagram.com/ard.sing"
-            target="_blank"
-            rel="noreferrer"
-            >Instagram <span>↗</span></a
-          >
-          <a
-            href="https://whatsapp.com/channel/0029VbChyDUI1rcht5jajL3q"
-            target="_blank"
-            rel="noreferrer"
-            >WhatsApp Channel <span>↗</span></a
-          >
-          <a
-            href="https://youtube.com/@gamesiteonline?si=2qKZs5YUptHS6cTd"
-            target="_blank"
-            rel="noreferrer"
-            >YouTube <span>↗</span></a
-          >
-          <a
-            href="https://my.play/gamesiteonline"
-            target="_blank"
-            rel="noreferrer"
-            >Google Play Games <span>↗</span></a
-          >
-          <a
-            href="https://www.twitch.tv/gamesiteonlinetz"
-            target="_blank"
-            rel="noreferrer"
-            >Twitch <span>↗</span></a
-          >
-        </div>
+
+      <aside class="caution">
+        <h2>Live first. Install later.</h2>
+        <p>
+          The live session is for testing. Back up your data and check the disk
+          selection carefully before any real installation.
+        </p>
+      </aside>
+
+      <section class="follow" aria-labelledby="follow-title">
+        <h2 id="follow-title">Stay close to the builder.</h2>
+        <ul class="follow-list">
+          <li>
+            <a
+              href="https://www.threads.com/@ard.sing"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Threads</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.reddit.com/u/gamesiteonline"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Reddit</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/ard.sing"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://whatsapp.com/channel/0029VbChyDUI1rcht5jajL3q"
+              target="_blank"
+              rel="noopener noreferrer"
+              >WhatsApp Channel</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://youtube.com/@gamesiteonline"
+              target="_blank"
+              rel="noopener noreferrer"
+              >YouTube</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://my.play/gamesiteonline"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google Play Games</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.twitch.tv/gamesiteonlinetz"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Twitch</a
+            >
+          </li>
+        </ul>
       </section>
     </main>
-    <footer>
-      <div class="brand">
-        <img src="faliz-app-icon.png" alt="" /><span>FALIZ</span>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="brand">
+          <img src="faliz-app-icon.png" alt="" width="24" height="24" />
+          <span>FALIZ</span>
+        </div>
+        <p>Built by Fahad Mohamed in Tanzania.</p>
+        <a
+          href="https://github.com/gamesiteonline/faliz-os"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Source on GitHub</a
+        >
       </div>
-      <span>Built with care by Fahad Mohamed · Tanzania</span
-      ><a href="https://github.com/gamesiteonline/faliz-os"
-        >Source on GitHub ↗</a
-      >
     </footer>
+
     <script type="module" src="app.js"></script>
   </body>
 </html>

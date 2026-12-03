@@ -4,7 +4,7 @@ export const firebaseConfig = {
   projectId: "faliz-os",
   storageBucket: "faliz-os.firebasestorage.app",
   messagingSenderId: "747438020198",
-  appId: "1:747438020198:web:6a7fa3c1d5439c43673fa7"
+  appId: "1:747438020198:web:6a7fa3c1d5439c43673fa7",
 };
 
 // Enable this exact email in Firebase Authentication before signing in.

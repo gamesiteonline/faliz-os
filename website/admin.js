@@ -3,7 +3,6 @@ import {
   getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
@@ -12,6 +11,7 @@ import {
   browserLocalPersistence,
   GoogleAuthProvider,
   GithubAuthProvider,
+  sendEmailVerification,
   signOut,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
@@ -21,137 +21,288 @@ import {
   setDoc,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import { firebaseConfig, adminEmails } from "./firebase-config.js";
-const $ = (s) => document.querySelector(s),
-  msg = (text, ok = false) => {
-    $("#auth-message").textContent = text;
-    $("#auth-message").style.color = ok ? "#9cf06c" : "#ff9da9";
-  };
-const fallback = {
-  heroCopy:
-    "A focused Debian-based live desktop built around clarity, control, and a polished Wayland experience.",
-  isoUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso",
-  checksumUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso.sha256",
-  guideUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04.2-boot-guide.zip",
-  sha256: "c4b9868d52bbde6cb93f83bb0b0bfaf75b8402d22271a6b17fd9731ded39618e",
+import {
+  DEFAULT_CONTENT,
+  sanitizeContent,
+  validateContent,
+} from "./site-content.js";
+
+const $ = (selector) => document.querySelector(selector);
+
+function setStatus(element, text, tone = "") {
+  element.textContent = text;
+  element.dataset.tone = tone;
+}
+
+const PROVIDER_LABELS = {
+  password: "email",
+  "google.com": "Google",
+  "github.com": "GitHub",
 };
+
+const ERROR_MESSAGES = {
+  "invalid-credential": "Email or password is incorrect.",
+  "invalid-email": "Enter a valid email address.",
+  "user-disabled": "This account has been disabled.",
+  "too-many-requests": "Too many attempts. Wait a few minutes and try again.",
+  "network-request-failed": "Network error. Check your connection.",
+  "popup-blocked":
+    "Your browser blocked the sign-in window. Allow pop-ups and try again.",
+  "popup-closed-by-user": "The sign-in window was closed before finishing.",
+  "account-exists-with-different-credential":
+    "This email already uses another sign-in method. Sign in with that method first.",
+  "operation-not-allowed": "This sign-in method is not enabled yet.",
+  "unauthorized-domain": "This site is not authorized for sign-in.",
+  "requires-recent-login": "Sign in again to continue.",
+};
+
+function friendlyError(error) {
+  const code = (error?.code || "").replace("auth/", "");
+  return ERROR_MESSAGES[code] || "Something went wrong. Please try again.";
+}
+
+function initials(name) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
 if (!firebaseConfig?.apiKey) {
-  msg("Account sign-in is not configured yet.");
-} else {
-  const app = initializeApp(firebaseConfig),
-    auth = getAuth(app),
-    db = getFirestore(app);
-  const allow = (u) =>
-    u?.email &&
-    adminEmails.map((x) => x.toLowerCase()).includes(u.email.toLowerCase());
-  const fail = (e) =>
-    msg(
-      e.code?.replace("auth/", "").replaceAll("-", " ") ||
-        "Authentication failed",
-    );
-  const authReady = setPersistence(auth, indexedDBLocalPersistence).catch(() =>
-    setPersistence(auth, browserLocalPersistence),
+  setStatus(
+    $("#auth-message"),
+    "Account sign-in is not configured yet.",
+    "error",
   );
-  authReady.then(() => getRedirectResult(auth)).catch(fail);
-  const signInWithProvider = async (provider) => {
-    await authReady;
+  document
+    .querySelectorAll("button")
+    .forEach((button) => (button.disabled = true));
+} else {
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const adminSet = new Set(adminEmails.map((email) => email.toLowerCase()));
+  const isAdminEmail = (user) =>
+    !!user?.email && adminSet.has(user.email.toLowerCase());
+  // Editing requires an admin email AND a verified address. Email/password
+  // accounts are unverified until the user clicks the link we send.
+  const canEdit = (user) => isAdminEmail(user) && user.emailVerified === true;
+  const needsVerification = (user) =>
+    isAdminEmail(user) && user.emailVerified !== true;
+
+  const persistenceReady = setPersistence(auth, indexedDBLocalPersistence)
+    .catch(() => setPersistence(auth, browserLocalPersistence))
+    .catch(() => {});
+
+  persistenceReady
+    .then(() => getRedirectResult(auth))
+    .catch((error) =>
+      setStatus($("#auth-message"), friendlyError(error), "error"),
+    );
+
+  async function signInWithProvider(provider) {
+    await persistenceReady;
     const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (mobile) return signInWithRedirect(auth, provider);
     return signInWithPopup(auth, provider);
-  };
-  let signUpMode = false;
-  $("#signup-toggle").onclick = () => {
-    signUpMode = !signUpMode;
-    $("#email-submit").textContent = signUpMode
-      ? "Create account"
-      : "Log in with email";
-    $("#signup-toggle").textContent = signUpMode
-      ? "I already have an account"
-      : "Sign up with email";
-  };
-  $("#email-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    try {
-      const email = $("#email").value;
-      const password = $("#password").value;
-      if (signUpMode)
-        await createUserWithEmailAndPassword(auth, email, password);
-      else await signInWithEmailAndPassword(auth, email, password);
-    } catch (err) {
-      fail(err);
-    }
-  });
-  $("#google-login").onclick = async () => {
-    try {
-      await signInWithProvider(new GoogleAuthProvider());
-    } catch (e) {
-      fail(e);
-    }
-  };
-  $("#github-login").onclick = async () => {
-    try {
-      await signInWithProvider(new GithubAuthProvider());
-    } catch (e) {
-      fail(e);
-    }
-  };
-  $("#sign-out").onclick = () => signOut(auth);
-  onAuthStateChanged(auth, async (user) => {
-    if (!user) {
-      $("#auth-panel").classList.remove("hidden");
-      $("#dashboard").classList.add("hidden");
+  }
+
+  $("#email-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const email = $("#email").value.trim();
+    const password = $("#password").value;
+    const submit = $("#email-submit");
+    if (!email || !password) {
+      setStatus($("#auth-message"), "Enter your email and password.", "error");
       return;
     }
-    $("#auth-panel").classList.add("hidden");
-    $("#dashboard").classList.remove("hidden");
-    const name = user.displayName || user.email?.split("@")[0] || "FALIZ user";
-    const initials = name
-      .split(/\s+/)
-      .map((part) => part[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase();
-    $("#profile-name").textContent = name;
-    $("#profile-email").textContent = user.email || "Email unavailable";
-    $("#profile-provider").textContent = `Signed in with ${
-      user.providerData[0]?.providerId?.replace("password", "email") ||
-      "FALIZ account"
-    }`;
-    $("#profile-avatar").textContent = initials || "F";
-    if (user.photoURL) {
-      $("#profile-avatar").style.backgroundImage = `url("${user.photoURL}")`;
-      $("#profile-avatar").classList.add("has-photo");
+    submit.disabled = true;
+    setStatus($("#auth-message"), "Signing in…");
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      $("#password").value = "";
+      setStatus($("#auth-message"), "");
+    } catch (error) {
+      setStatus($("#auth-message"), friendlyError(error), "error");
+    } finally {
+      submit.disabled = false;
     }
-    const approved = allow(user);
-    $("#editor-section").classList.toggle("hidden", !approved);
-    $("#member-note").classList.toggle("hidden", approved);
-    if (!approved) return;
-    let data = fallback;
-    const snap = await getDoc(doc(db, "siteContent", "home"));
-    if (snap.exists()) data = { ...data, ...snap.data() };
-    for (const k of Object.keys(data))
-      if ($("#" + k)) $("#" + k).value = data[k];
-    $("#content-form").onsubmit = async (e) => {
-      e.preventDefault();
-      const data = {
-        heroCopy: $("#heroCopy").value,
-        isoUrl: $("#isoUrl").value,
-        checksumUrl: $("#checksumUrl").value,
-        guideUrl: $("#guideUrl").value,
-        sha256: $("#sha256").value,
-        updatedAt: new Date().toISOString(),
-      };
-      try {
-        await setDoc(doc(db, "siteContent", "home"), data);
-        $("#save-message").textContent =
-          "Saved. The public site will use the new content.";
-        $("#save-message").style.color = "#9cf06c";
-      } catch (err) {
-        $("#save-message").textContent = err.message;
-        $("#save-message").style.color = "#ff9da9";
+  });
+
+  $("#google-login").addEventListener("click", () =>
+    run(() => signInWithProvider(new GoogleAuthProvider())),
+  );
+  $("#github-login").addEventListener("click", () =>
+    run(() => signInWithProvider(new GithubAuthProvider())),
+  );
+  $("#sign-out").addEventListener("click", () => signOut(auth));
+
+  async function run(action) {
+    try {
+      await action();
+    } catch (error) {
+      setStatus($("#auth-message"), friendlyError(error), "error");
+    }
+  }
+
+  $("#resend-verify").addEventListener("click", async () => {
+    const user = auth.currentUser;
+    if (!user) return;
+    try {
+      await sendEmailVerification(user);
+      setStatus(
+        $("#verify-message"),
+        "Verification email sent. Check your inbox and spam folder.",
+        "ok",
+      );
+    } catch (error) {
+      setStatus($("#verify-message"), friendlyError(error), "error");
+    }
+  });
+
+  $("#recheck-verify").addEventListener("click", async () => {
+    const user = auth.currentUser;
+    if (!user) return;
+    try {
+      // Refresh the token so Firestore rules see email_verified = true.
+      await user.reload();
+      await user.getIdToken(true);
+      await render(auth.currentUser);
+      if (!needsVerification(auth.currentUser)) return;
+      setStatus(
+        $("#verify-message"),
+        "Still not verified. Open the link in the email first.",
+        "error",
+      );
+    } catch (error) {
+      setStatus($("#verify-message"), friendlyError(error), "error");
+    }
+  });
+
+  let editorLoaded = false;
+
+  async function loadEditor() {
+    if (editorLoaded) return;
+    try {
+      const snap = await getDoc(doc(db, "siteContent", "home"));
+      const values = sanitizeContent(
+        snap.exists() ? snap.data() : DEFAULT_CONTENT,
+      );
+      for (const key of Object.keys(DEFAULT_CONTENT)) {
+        $("#" + key).value = values[key];
       }
+      editorLoaded = true;
+    } catch {
+      setStatus(
+        $("#save-message"),
+        "Could not load the current settings.",
+        "error",
+      );
+    }
+  }
+
+  $("#content-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const saveMessage = $("#save-message");
+    if (!canEdit(auth.currentUser)) {
+      setStatus(
+        saveMessage,
+        "Only the verified admin account can save changes.",
+        "error",
+      );
+      return;
+    }
+    const values = {
+      heroCopy: $("#heroCopy").value.trim(),
+      isoUrl: $("#isoUrl").value.trim(),
+      checksumUrl: $("#checksumUrl").value.trim(),
+      guideUrl: $("#guideUrl").value.trim(),
+      sha256: $("#sha256").value.trim().toLowerCase(),
     };
+    const errors = validateContent(values);
+    if (errors.length) {
+      setStatus(saveMessage, errors.join(" "), "error");
+      return;
+    }
+    try {
+      await setDoc(doc(db, "siteContent", "home"), {
+        ...values,
+        updatedAt: new Date().toISOString(),
+      });
+      setStatus(
+        saveMessage,
+        "Saved. The public site now uses these settings.",
+        "ok",
+      );
+    } catch (error) {
+      setStatus(
+        saveMessage,
+        error.code === "permission-denied"
+          ? "This account is not allowed to save changes."
+          : "Save failed. Check your connection and try again.",
+        "error",
+      );
+    }
+  });
+
+  function fillProfile(user) {
+    const name = user.displayName || user.email?.split("@")[0] || "FALIZ user";
+    $("#profile-name").textContent = name;
+    $("#profile-email").textContent = user.email || "No email on this account";
+    const providerId = user.providerData[0]?.providerId;
+    $("#profile-provider").textContent = `Signed in with ${
+      PROVIDER_LABELS[providerId] || "FALIZ account"
+    }`;
+
+    // Only https photos are used. The image is an <img> element, not CSS, so
+    // a crafted URL cannot break out of a style declaration.
+    const avatar = $("#profile-avatar");
+    avatar.replaceChildren();
+    let photo = null;
+    try {
+      const parsed = new URL(user.photoURL);
+      if (parsed.protocol === "https:") photo = parsed.href;
+    } catch {
+      photo = null;
+    }
+    if (photo) {
+      const img = document.createElement("img");
+      img.src = photo;
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      avatar.append(img);
+    } else {
+      avatar.textContent = initials(name) || "F";
+    }
+  }
+
+  async function render(user) {
+    const signedIn = !!user;
+    $("#auth-panel").classList.toggle("hidden", signedIn);
+    $("#dashboard").classList.toggle("hidden", !signedIn);
+    if (!signedIn) {
+      editorLoaded = false;
+      $("#password").value = "";
+      return;
+    }
+
+    fillProfile(user);
+    const pending = needsVerification(user);
+    const approved = canEdit(user);
+
+    $("#verify-panel").classList.toggle("hidden", !pending);
+    $("#member-note").classList.toggle("hidden", approved || pending);
+    $("#editor-section").classList.toggle("hidden", !approved);
+
+    if (approved) await loadEditor();
+    else editorLoaded = false;
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    render(user);
   });
 }

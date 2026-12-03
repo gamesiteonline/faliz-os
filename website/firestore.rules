@@ -1,10 +1,44 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /siteContent/{document} {
-      allow read: if true;
-      allow write: if request.auth != null
+
+    // Only this verified account may edit the site. Unverified email/password
+    // accounts cannot claim the admin address by signing up with it.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
         && request.auth.token.email == '12345678demox@gmail.com';
+    }
+
+    function isReleaseUrl(value) {
+      return value is string
+        && value.size() <= 300
+        && value.matches('https://github[.]com/gamesiteonline/faliz-os/releases/download/[A-Za-z0-9._/-]+');
+    }
+
+    function isValidContent(data) {
+      return data.keys().hasOnly(['heroCopy', 'isoUrl', 'checksumUrl', 'guideUrl', 'sha256', 'updatedAt'])
+        && data.heroCopy is string
+        && data.heroCopy.size() >= 1
+        && data.heroCopy.size() <= 300
+        && isReleaseUrl(data.isoUrl)
+        && isReleaseUrl(data.checksumUrl)
+        && isReleaseUrl(data.guideUrl)
+        && data.sha256 is string
+        && data.sha256.matches('[a-f0-9]{64}')
+        && data.updatedAt is string
+        && data.updatedAt.size() <= 40;
+    }
+
+    // Public read of the one release document; no other documents are exposed.
+    match /siteContent/home {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidContent(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
