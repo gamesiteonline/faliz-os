@@ -42,3 +42,92 @@ copyButton?.addEventListener("click", async () => {
   }
   setTimeout(() => (copyButton.textContent = "Copy hash"), 1800);
 });
+
+const HOLD_TIME = 2500;
+const holdButtons = document.querySelectorAll(".hold-button");
+
+function setupHoldButton(button) {
+  let timer = 0;
+  let startedAt = 0;
+  let frame = 0;
+  let complete = false;
+  let activePointerId = null;
+  const label = button.dataset.holdLabel || button.textContent.trim();
+  const completeLabel = button.dataset.holdComplete || "Starting download…";
+
+  const reset = (cancelled = false) => {
+    window.clearTimeout(timer);
+    window.cancelAnimationFrame(frame);
+    timer = 0;
+    startedAt = 0;
+    activePointerId = null;
+    button.style.setProperty("--hold-progress", "0%");
+    button.classList.remove("is-holding");
+    if (cancelled) {
+      button.classList.remove("is-cancelled");
+      void button.offsetWidth;
+      button.classList.add("is-cancelled");
+    }
+    if (!complete) button.textContent = label;
+  };
+
+  const animate = (now) => {
+    const progress = Math.min(1, (now - startedAt) / HOLD_TIME);
+    button.style.setProperty("--hold-progress", `${progress * 100}%`);
+    if (progress < 1 && timer) frame = window.requestAnimationFrame(animate);
+  };
+
+  const finish = () => {
+    complete = true;
+    window.clearTimeout(timer);
+    window.cancelAnimationFrame(frame);
+    button.style.setProperty("--hold-progress", "100%");
+    button.classList.remove("is-holding");
+    button.classList.add("is-complete");
+    button.textContent = completeLabel;
+    window.location.assign(button.href);
+  };
+
+  const start = (event) => {
+    if (complete || timer) return;
+    if (event.type === "pointerdown") {
+      activePointerId = event.pointerId;
+      button.setPointerCapture?.(event.pointerId);
+    }
+    event.preventDefault();
+    button.classList.remove("is-cancelled");
+    button.classList.add("is-holding");
+    startedAt = performance.now();
+    frame = window.requestAnimationFrame(animate);
+    timer = window.setTimeout(finish, HOLD_TIME);
+  };
+
+  const stop = (event) => {
+    if (
+      !timer ||
+      (activePointerId !== null && event.pointerId !== activePointerId)
+    )
+      return;
+    event.preventDefault();
+    reset(true);
+  };
+
+  button.addEventListener("click", (event) => event.preventDefault());
+  button.addEventListener("pointerdown", start);
+  button.addEventListener("pointerup", stop);
+  button.addEventListener("pointercancel", stop);
+  button.addEventListener("pointerleave", (event) => {
+    if (activePointerId !== null) stop(event);
+  });
+  button.addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") start(event);
+  });
+  button.addEventListener("keyup", (event) => {
+    if (event.key === " " || event.key === "Enter") stop(event);
+  });
+  button.addEventListener("blur", () => {
+    if (timer) reset(true);
+  });
+}
+
+holdButtons.forEach(setupHoldButton);
