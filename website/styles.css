@@ -62,7 +62,7 @@ body {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 1;
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
