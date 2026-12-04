@@ -23,6 +23,14 @@ FALIZ OS is created by **Fahad Mohamed from Tanzania** 🇹🇿. Fahad is an **A
 
 FALIZ OS is an independent project built with determination and a focus on creating a polished, welcoming Linux desktop experience. The project is still evolving, and each release documents what has been implemented and verified rather than presenting unfinished ideas as completed features.
 
+## BUILD 05 highlights
+
+BUILD 05 / v0.5.0 adds **FALIZTUBE DOWNLOADER** as an installed FALIZ OS application. It is a native Python and GTK desktop downloader for direct HTTP/HTTPS media URLs that the user owns or is authorized to save. It streams files to `Downloads/FALIZTUBE`, reports progress, prevents duplicate filenames, supports cancellation, and keeps incomplete files out of the final folder. Python 3, `python3-gi`, and GTK 4 introspection data are included in the live image.
+
+The downloader deliberately does not bypass DRM, paywalls, authentication, or platform restrictions. Platform-specific extraction and restricted streaming downloads are not claimed as supported. See [`docs/BUILD-05-VERIFICATION.md`](docs/BUILD-05-VERIFICATION.md) for the verified contents and limitations.
+
+BUILD 05 retains the Debian Bookworm live desktop, Sway Wayland session, native GTK4/Libadwaita FALIZ shell and Settings application, Waybar panel, floating dock, launcher, workspaces, notifications, themes, branding, and guarded installer workflow from BUILD 04.
+
 ## BUILD 04 highlights
 
 BUILD 04 builds on the polished Debian Bookworm live desktop for amd64/x86_64 computers. It includes a real Sway Wayland session, a native GTK4/Libadwaita FALIZ shell and Settings application, a professional Waybar panel, floating dock, launcher, workspaces, notifications, dark and light themes, branding, and application shortcuts.
@@ -30,6 +38,8 @@ BUILD 04 builds on the polished Debian Bookworm live desktop for amd64/x86_64 co
 The new native **FALIZ Installer** guides users through storage-device discovery, an explicit erase acknowledgment, user setup, installation-plan review, and a safe dry run. After a second destructive confirmation and administrator authorization, the guarded backend can prepare GPT/EFI/ext4 storage, copy the live system, create a user, generate fstab and initramfs, and configure GRUB for UEFI or legacy BIOS. The image also includes swaylock integration, NetworkManager tools, audio controls through Pavucontrol, UDisks2 support, GNOME Disk Utility, Firefox ESR, LibreOffice Writer, Thunderbird, and a broader desktop application launcher.
 
 ## Download
+
+The BUILD 05 ISO was built and verified locally. Its SHA-256 digest is `17961d4889005746c9a3701d24d102abd39f25daa70cfc2557da0daf7f15a448`. The ISO and checksum are available in the repository workspace under `dist/` until a GitHub Release asset is published.
 
 Download the verified BUILD 04.1 image from the [FALIZ OS BUILD 04.1 release page](https://github.com/gamesiteonline/faliz-os/releases/tag/v0.4.1).
 

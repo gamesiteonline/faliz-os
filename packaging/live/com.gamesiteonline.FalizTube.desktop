@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=FALIZTUBE DOWNLOADER
+Comment=Download authorized direct media URLs
+Exec=/usr/local/bin/faliztube
+Icon=multimedia-player
+Terminal=false
+Categories=AudioVideo;Network;Utility;
+StartupNotify=true

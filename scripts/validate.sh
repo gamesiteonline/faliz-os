@@ -9,12 +9,18 @@ test -f "$ROOT/packaging/wayland/faliz.desktop"
 test -f "$ROOT/packaging/wayland/sway.conf"
 test -f "$ROOT/packaging/live/com.faliz.OS.Settings.desktop"
 test -f "$ROOT/packaging/live/com.faliz.OS.Installer.desktop"
+test -f "$ROOT/packaging/live/com.gamesiteonline.FalizTube.desktop"
 for desktop in Files Store Notes Calculator Screenshot Monitor Media Updater; do
   test -f "$ROOT/packaging/live/com.faliz.OS.${desktop}.desktop"
 done
 test -x "$ROOT/src/faliz-shell/faliz-app"
 test -x "$ROOT/packaging/live/faliz-installer"
 test -x "$ROOT/packaging/live/faliz-update"
+test -x "$ROOT/src/faliztube/faliztube.py"
+grep -qx 'python3' "$ROOT/packaging/live/faliz.list.chroot"
+grep -qx 'python3-gi' "$ROOT/packaging/live/faliz.list.chroot"
+grep -qx 'gir1.2-gtk-4.0' "$ROOT/packaging/live/faliz.list.chroot"
+python3 -m py_compile "$ROOT/src/faliztube/faliztube.py"
 sh -n "$ROOT/packaging/live/faliz-update"
 bash -n "$ROOT/scripts/create-update-bundle.sh"
 python3 -m json.tool "$ROOT/updates/stable/manifest.json" >/dev/null
