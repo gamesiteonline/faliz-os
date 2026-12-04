@@ -5,12 +5,12 @@ export const DEFAULT_CONTENT = Object.freeze({
   heroCopy:
     "A focused Debian-based live desktop built around clarity, control, and a polished Wayland experience.",
   isoUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso",
+    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.5.0/faliz-os-build-05-live-amd64.iso",
   checksumUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04-live-amd64.iso.sha256",
+    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.5.0/faliz-os-build-05-live-amd64.iso.sha256",
   guideUrl:
     "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04.2-boot-guide.zip",
-  sha256: "c4b9868d52bbde6cb93f83bb0b0bfaf75b8402d22271a6b17fd9731ded39618e",
+  sha256: "17961d4889005746c9a3701d24d102abd39f25daa70cfc2557da0daf7f15a448",
 });
 
 // Only links to FALIZ release assets on GitHub are accepted. This blocks
