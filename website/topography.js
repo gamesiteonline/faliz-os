@@ -72,6 +72,10 @@ if (canvas) {
     context.clearRect(0, 0, width, height);
     context.lineWidth = settings.lineWidth;
     context.lineJoin = "round";
+    context.shadowBlur = settings.glow * 3.2;
+    context.shadowColor = `rgba(${settings.color.join(",")}, ${
+      0.12 * settings.glow
+    })`;
 
     for (let level = 0; level < levels; level += 1) {
       const threshold = -3.1 + (level / (levels - 1)) * 6.2;
@@ -128,6 +132,8 @@ if (canvas) {
         if (started) context.stroke();
       }
     }
+
+    context.shadowBlur = 0;
 
     if (!reducedMotion.matches)
       state.frame = window.requestAnimationFrame(draw);
