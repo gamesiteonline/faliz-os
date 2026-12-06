@@ -13,7 +13,7 @@ service cloud.firestore {
     function isReleaseUrl(value) {
       return value is string
         && value.size() <= 300
-        && value.matches('https://github[.]com/gamesiteonline/faliz-os/releases/download/[A-Za-z0-9._/-]+');
+        && value.matches('https://github[.]com/gamesiteonline/faliz-os/releases/(tag/[A-Za-z0-9._-]+|download/[A-Za-z0-9._/-]+)');
     }
 
     function isValidContent(data) {

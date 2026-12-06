@@ -45,28 +45,28 @@
         <div class="hero-copy">
           <p class="kicker">
             <span class="status-dot" aria-hidden="true"></span>
-            Build 05 · v0.5.0 is the latest stable release
+            Build 07 · v0.7.0 · Ubuntu 24.04 + KDE Plasma
           </p>
           <h1>Desktop computing, with intent.</h1>
           <p class="lede" id="hero-copy">
-            A focused Debian-based live desktop built around clarity, control,
-            and a polished Wayland experience.
+            Ubuntu 24.04 LTS meets KDE Plasma Wayland in a focused FALIZ
+            desktop built around clarity, control, and a polished live experience.
           </p>
           <div class="actions">
             <a
               class="button primary hold-button"
               id="hero-download"
-              href="https://github.com/gamesiteonline/faliz-os/releases/download/v0.5.0/faliz-os-build-05-live-amd64.iso"
+              href="https://github.com/gamesiteonline/faliz-os/releases/tag/v0.7.0"
               rel="noopener"
-              aria-label="Press and hold for 2.5 seconds to download the FALIZ ISO"
-              data-hold-label="Download ISO"
-              data-hold-complete="Starting download…"
-              >Download ISO</a
+              aria-label="Press and hold for 2.5 seconds to open the FALIZ BUILD 07 download page"
+              data-hold-label="Download BUILD 07"
+              data-hold-complete="Opening release…"
+              >Download BUILD 07</a
             >
             <a class="button ghost" href="#verify">How to verify</a>
           </div>
           <p class="meta">
-            amd64 · Debian Bookworm · runs live from USB · nothing installed
+            amd64 · Ubuntu 24.04 · KDE Plasma Wayland · runs live from USB
           </p>
         </div>
 
@@ -86,11 +86,11 @@
               <ul class="file-list">
                 <li>
                   <b class="file-icon iso"></b
-                  >faliz-os-build-05-live-amd64.iso<em>1.5 GB</em>
+                  >BUILD 07 ISO · download in 2 parts<em>2.35 GB</em>
                 </li>
                 <li>
                   <b class="file-icon sum"></b
-                  >faliz-os-build-05-live-amd64.iso.sha256<em>97 B</em>
+                  >faliz-os-build-07-live-amd64.iso.sha256<em>104 B</em>
                 </li>
                 <li>
                   <b class="file-icon zip"></b
@@ -102,8 +102,9 @@
               <div class="window-bar">
                 <i></i><i></i><i></i><span>Terminal</span>
               </div>
-              <pre><code><span class="prompt">$</span> sha256sum -c faliz-os-build-05-live-amd64.iso.sha256
-faliz-os-build-05-live-amd64.iso: <span class="ok">OK</span>
+              <pre><code><span class="prompt">$</span> cat faliz-os-build-07-live-amd64.iso.part-* &gt; faliz-os-build-07-live-amd64.iso
+<span class="prompt">$</span> sha256sum -c faliz-os-build-07-live-amd64.iso.sha256
+faliz-os-build-07-live-amd64.iso: <span class="ok">OK</span>
 
 <span class="prompt">$</span> lsblk -d -o NAME,SIZE,MODEL
 sdb   14.9G  USB Flash Drive</code></pre>
@@ -127,11 +128,11 @@ sdb   14.9G  USB Flash Drive</code></pre>
         <dl class="spec">
           <div>
             <dt>Version</dt>
-            <dd>0.5.0 · Build 05</dd>
+            <dd>0.7.0 · Build 07</dd>
           </div>
           <div>
             <dt>Base</dt>
-            <dd>Debian Bookworm</dd>
+            <dd>Ubuntu 24.04 LTS + KDE Plasma</dd>
           </div>
           <div>
             <dt>Architecture</dt>
@@ -139,7 +140,7 @@ sdb   14.9G  USB Flash Drive</code></pre>
           </div>
           <div>
             <dt>Image size</dt>
-            <dd>1.5 GB</dd>
+            <dd>2.35 GB · 2 download parts</dd>
           </div>
           <div>
             <dt>Format</dt>
@@ -149,12 +150,12 @@ sdb   14.9G  USB Flash Drive</code></pre>
         <a
           class="button primary wide hold-button"
           id="release-download"
-          href="https://github.com/gamesiteonline/faliz-os/releases/download/v0.5.0/faliz-os-build-05-live-amd64.iso"
+          href="https://github.com/gamesiteonline/faliz-os/releases/tag/v0.7.0"
           rel="noopener"
-          aria-label="Press and hold for 2.5 seconds to download FALIZ OS"
-          data-hold-label="Download FALIZ OS"
-          data-hold-complete="Starting download…"
-          >Download FALIZ OS</a
+          aria-label="Press and hold for 2.5 seconds to open the FALIZ OS BUILD 07 download page"
+          data-hold-label="Download FALIZ OS BUILD 07"
+          data-hold-complete="Opening release…"
+          >Download FALIZ OS BUILD 07</a
         >
       </section>
 
@@ -174,11 +175,11 @@ sdb   14.9G  USB Flash Drive</code></pre>
             </button>
           </div>
           <code id="checksum"
-            >17961d4889005746c9a3701d24d102abd39f25daa70cfc2557da0daf7f15a448</code
+            >8e3f5324bf988170e536df0e7f4b79069926220326fe6c5494137715060db389</code
           >
           <a
             id="checksum-link"
-            href="https://github.com/gamesiteonline/faliz-os/releases/download/v0.5.0/faliz-os-build-05-live-amd64.iso.sha256"
+            href="https://github.com/gamesiteonline/faliz-os/releases/download/v0.7.0/faliz-os-build-07-live-amd64.iso.sha256"
             rel="noopener"
             >Download the checksum file</a
           >
@@ -313,6 +314,6 @@ sdb   14.9G  USB Flash Drive</code></pre>
     </footer>
 
     <script type="module" src="topography.js"></script>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=0.7.0"></script>
   </body>
 </html>

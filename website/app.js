@@ -5,7 +5,7 @@ import {
   getDoc,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { DEFAULT_CONTENT, sanitizeContent } from "./site-content.js";
+import { DEFAULT_CONTENT, sanitizeContent } from "./site-content.js?v=0.7.0";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -24,7 +24,12 @@ if (firebaseConfig?.apiKey) {
   try {
     const db = getFirestore(initializeApp(firebaseConfig));
     const snap = await getDoc(doc(db, "siteContent", "home"));
-    if (snap.exists()) render(sanitizeContent(snap.data()));
+    if (snap.exists()) {
+      const remote = sanitizeContent(snap.data());
+      // Do not let an older release document make the public page advertise
+      // a superseded ISO after a new static release has been deployed.
+      if (remote.checksumUrl.includes("/v0.7.0/")) render(remote);
+    }
   } catch (error) {
     // The page keeps working with the built-in release details.
     console.info("Showing built-in release details.", error?.code || "");

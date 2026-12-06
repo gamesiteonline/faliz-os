@@ -3,20 +3,20 @@
 
 export const DEFAULT_CONTENT = Object.freeze({
   heroCopy:
-    "A focused Debian-based live desktop built around clarity, control, and a polished Wayland experience.",
+    "Ubuntu 24.04 LTS meets KDE Plasma Wayland in a focused FALIZ desktop built around clarity, control, and a polished live experience.",
   isoUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.5.0/faliz-os-build-05-live-amd64.iso",
+    "https://github.com/gamesiteonline/faliz-os/releases/tag/v0.7.0",
   checksumUrl:
-    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.5.0/faliz-os-build-05-live-amd64.iso.sha256",
+    "https://github.com/gamesiteonline/faliz-os/releases/download/v0.7.0/faliz-os-build-07-live-amd64.iso.sha256",
   guideUrl:
     "https://github.com/gamesiteonline/faliz-os/releases/download/v0.4.2-build04/faliz-os-build-04.2-boot-guide.zip",
   sha256: "17961d4889005746c9a3701d24d102abd39f25daa70cfc2557da0daf7f15a448",
 });
 
-// Only links to FALIZ release assets on GitHub are accepted. This blocks
+// Only links to the FALIZ release hub or release assets on GitHub are accepted. This blocks
 // javascript:, http:, and look-alike hosts even if the database is tampered with.
 const RELEASE_URL =
-  /^https:\/\/github\.com\/gamesiteonline\/faliz-os\/releases\/download\/[A-Za-z0-9._\/-]+$/;
+  /^https:\/\/github\.com\/gamesiteonline\/faliz-os\/releases\/(?:tag\/[A-Za-z0-9._-]+|download\/[A-Za-z0-9._\/-]+)$/;
 const SHA256 = /^[a-f0-9]{64}$/;
 const MAX_TAGLINE = 300;
 

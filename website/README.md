@@ -25,7 +25,7 @@ Google sign-in works for the admin account once Google is enabled. Google accoun
 
 ## Release content
 
-The editor changes the hero tagline, the ISO and checksum links, the boot-guide link, and the SHA-256 value. Every link must point to a release asset on `https://github.com/gamesiteonline/faliz-os/releases/download/`. The same rule is enforced in the browser and in `firestore.rules`. To allow another host, change the pattern in both places.
+The editor changes the hero tagline, the release-hub and checksum links, the boot-guide link, and the SHA-256 value. Release links must point to the FALIZ GitHub release hub or a release asset on `https://github.com/gamesiteonline/faliz-os/releases/`. BUILD 07 is supplied as two release parts because GitHub limits individual assets to below 2 GiB; the release notes explain reconstruction and verification. The same rule is enforced in the browser and in `firestore.rules`.
 
 ## Security
 
@@ -47,4 +47,4 @@ npx firebase-tools deploy --only hosting,firestore
 
 Test the rules before deploying with `npx firebase-tools emulators:start --only firestore` if you want to check changes locally.
 
-The current release is BUILD 04.2: ISO, checksum, and ten-image boot-guide ZIP. The editor can update those links, the SHA-256 value, and the tagline without rebuilding the site.
+The current source release is BUILD 07 / v0.7.0: Ubuntu 24.04 LTS, KDE Plasma Wayland, split ISO parts, checksum, and the preserved ten-image boot-guide ZIP. The editor can update those links, the SHA-256 value, and the tagline without rebuilding the site.
