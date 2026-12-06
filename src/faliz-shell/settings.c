@@ -65,7 +65,7 @@ static void activate(GApplication *application, gpointer user_data) {
 
     AdwActionRow *compositor = ADW_ACTION_ROW(adw_action_row_new());
     adw_preferences_row_set_title(ADW_PREFERENCES_ROW(compositor), "Wayland compositor");
-    adw_action_row_set_subtitle(compositor, "sway — active BUILD 04.1 Wayland compositor");
+    adw_action_row_set_subtitle(compositor, "KDE Plasma — active Ubuntu 24.04 Wayland session");
     adw_action_row_add_suffix(compositor, gtk_image_new_from_icon_name("emblem-ok-symbolic"));
     adw_preferences_group_add(session_group, GTK_WIDGET(compositor));
 
@@ -78,7 +78,8 @@ static void activate(GApplication *application, gpointer user_data) {
     adw_preferences_group_set_title(hardware, "Hardware services");
     adw_preferences_page_add(system, hardware);
     const char *services[][2] = {
-        {"Network", "NetworkManager"},
+        {"Network", "NetworkManager and Plasma Network Management"},
+        {"Bluetooth", "BlueZ and KDE Bluetooth controls"},
         {"Audio", "PipeWire / WirePlumber"},
         {"Authorization", "Polkit"},
         {"Applications", "Flatpak ready"},
@@ -96,7 +97,7 @@ static void activate(GApplication *application, gpointer user_data) {
     adw_preferences_group_set_description(operations, "Professional system controls with explicit confirmation safeguards.");
     adw_preferences_page_add(system, operations);
     const char *operations_list[][2] = {
-        {"Lock screen", "swaylock protected session via Mod+Escape"},
+        {"Lock screen", "KDE Plasma screen locker"},
         {"Update manager", "Read-only update checks; apply requires confirmation"},
         {"Installer", "Disk listing and dry-run foundation; no destructive actions"},
         {"Power controls", "Systemd shutdown, restart, logout, and suspend integration"},
@@ -140,11 +141,11 @@ static void activate(GApplication *application, gpointer user_data) {
 
     AdwPreferencesGroup *identity = ADW_PREFERENCES_GROUP(adw_preferences_group_new());
     adw_preferences_group_set_title(identity, "FALIZ OS");
-    adw_preferences_group_set_description(identity, "A focused Debian-based desktop experience built with GTK4, Libadwaita, and Wayland.");
+    adw_preferences_group_set_description(identity, "A focused Ubuntu-based desktop experience built with GTK4, Libadwaita, KDE Plasma, and Wayland.");
     adw_preferences_page_add(about, identity);
     AdwActionRow *version = ADW_ACTION_ROW(adw_action_row_new());
-    adw_preferences_row_set_title(ADW_PREFERENCES_ROW(version), "BUILD 04.1");
-    adw_action_row_set_subtitle(version, "Professional desktop foundation and FALIZ native application suite");
+    adw_preferences_row_set_title(ADW_PREFERENCES_ROW(version), "BUILD 07 KDE");
+    adw_action_row_set_subtitle(version, "Ubuntu 24.04 base, KDE Plasma desktop, and FALIZ native application suite");
     adw_preferences_group_add(identity, GTK_WIDGET(version));
 
     AdwPreferencesGroup *credits = ADW_PREFERENCES_GROUP(adw_preferences_group_new());
@@ -163,7 +164,7 @@ static void activate(GApplication *application, gpointer user_data) {
 
 int main(int argc, char **argv) {
     if (argc > 1 && g_strcmp0(argv[1], "--version") == 0) {
-        g_print("FALIZ Settings BUILD 04.1 0.4.1\n");
+        g_print("FALIZ Settings BUILD 07 KDE 0.7.0\n");
         return 0;
     }
     AdwApplication *app = adw_application_new(APP_ID, G_APPLICATION_DEFAULT_FLAGS);

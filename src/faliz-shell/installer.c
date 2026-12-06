@@ -4,7 +4,7 @@
 #include <unistd.h>
 
 #define APP_ID "com.faliz.OS.Installer"
-#define INSTALLER_VERSION "FALIZ Installer BUILD 04 0.4.0"
+#define INSTALLER_VERSION "FALIZ Installer BUILD 07 KDE 0.7.0"
 
 typedef struct {
     AdwApplication *app;

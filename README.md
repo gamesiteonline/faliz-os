@@ -4,14 +4,14 @@
 
 # FALIZ OS
 
-### A professional Debian-based Wayland desktop experience
+### A professional Ubuntu-based KDE Plasma Wayland desktop experience
 
-[![BUILD 04](https://img.shields.io/badge/BUILD%2004-guarded%20installer-7c5cff?style=for-the-badge)](https://github.com/gamesiteonline/faliz-os/releases/tag/v0.4.1)
-[![Debian Bookworm](https://img.shields.io/badge/Debian-Bookworm-a81d33?style=for-the-badge&logo=debian&logoColor=white)](https://www.debian.org/releases/bookworm/)
+[![BUILD 07](https://img.shields.io/badge/BUILD%2007-Ubuntu%20%2B%20KDE%20Plasma-7c5cff?style=for-the-badge)](https://github.com/gamesiteonline/faliz-os/tree/kde-plasma-migration)
+[![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04%20Noble-e95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://releases.ubuntu.com/24.04/)
 [![Architecture](https://img.shields.io/badge/Architecture-amd64%20%2F%20x86__64-1f6feb?style=for-the-badge)](https://github.com/gamesiteonline/faliz-os)
 [![License](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
 
-**FALIZ OS** is a Linux desktop operating-system project created by **Fahad Mohamed**. It combines a stable Debian foundation with Wayland, Sway, GTK4, Libadwaita, systemd, PipeWire, NetworkManager, and a native FALIZ desktop shell.
+**FALIZ OS** is a Linux desktop operating-system project created by **Fahad Mohamed**. BUILD 07 combines Ubuntu 24.04 LTS, KDE Plasma Wayland, SDDM, GTK4/Libadwaita, systemd, PipeWire, NetworkManager, BlueZ, and a native FALIZ desktop shell.
 
 [Download BUILD 03](https://github.com/gamesiteonline/faliz-os/releases/tag/v0.3.0) · [View the source code](https://github.com/gamesiteonline/faliz-os) · [See the screenshots](screenshots/faliz-build-02-15-screen-gallery.png)
 
@@ -23,13 +23,24 @@ FALIZ OS is created by **Fahad Mohamed from Tanzania** 🇹🇿. Fahad is an **A
 
 FALIZ OS is an independent project built with determination and a focus on creating a polished, welcoming Linux desktop experience. The project is still evolving, and each release documents what has been implemented and verified rather than presenting unfinished ideas as completed features.
 
+## BUILD 07 highlights
+
+BUILD 07 migrates the desktop foundation to **Ubuntu 24.04 LTS with KDE Plasma Wayland**. KDE now provides native workspaces, launcher, window management, notifications, system tray, networking, Bluetooth, audio, and display management. The migration preserves the FALIZ shell, Settings, installer, updater, native applications, branding, Python runtime, and installed FALIZTUBE downloader. See [`docs/BUILD-07-VERIFICATION.md`](docs/BUILD-07-VERIFICATION.md) for the exact checks and limitations.
+
+The verified BUILD 07 ISO is available from the migration branch workspace while release publication is completed:
+
+- [BUILD 07 ISO](dist/faliz-os-build-07-live-amd64.iso)
+- [BUILD 07 SHA-256 checksum](dist/faliz-os-build-07-live-amd64.iso.sha256)
+
+The BUILD 07 digest is `8e3f5324bf988170e536df0e7f4b79069926220326fe6c5494137715060db389`.
+
 ## BUILD 05 highlights
 
 BUILD 05 / v0.5.0 adds **FALIZTUBE DOWNLOADER** as an installed FALIZ OS application. It is a native Python and GTK desktop downloader for direct HTTP/HTTPS media URLs that the user owns or is authorized to save. It streams files to `Downloads/FALIZTUBE`, reports progress, prevents duplicate filenames, supports cancellation, and keeps incomplete files out of the final folder. Python 3, `python3-gi`, and GTK 4 introspection data are included in the live image.
 
 The downloader deliberately does not bypass DRM, paywalls, authentication, or platform restrictions. Platform-specific extraction and restricted streaming downloads are not claimed as supported. See [`docs/BUILD-05-VERIFICATION.md`](docs/BUILD-05-VERIFICATION.md) for the verified contents and limitations.
 
-BUILD 05 retains the Debian Bookworm live desktop, Sway Wayland session, native GTK4/Libadwaita FALIZ shell and Settings application, Waybar panel, floating dock, launcher, workspaces, notifications, themes, branding, and guarded installer workflow from BUILD 04.
+BUILD 05 remains preserved as the Debian Bookworm milestone with its Sway Wayland session, native GTK4/Libadwaita FALIZ shell and Settings application, Waybar panel, floating dock, launcher, workspaces, notifications, themes, branding, and guarded installer workflow from BUILD 04.
 
 ## BUILD 04 highlights
 
@@ -39,7 +50,7 @@ The new native **FALIZ Installer** guides users through storage-device discovery
 
 ## Download
 
-The BUILD 05 ISO was built and verified locally. Its SHA-256 digest is `17961d4889005746c9a3701d24d102abd39f25daa70cfc2557da0daf7f15a448`. The ISO and checksum are available in the repository workspace under `dist/` until a GitHub Release asset is published.
+The BUILD 05 ISO was built and verified locally. Its SHA-256 digest is `17961d4889005746c9a3701d24d102abd39f25daa70cfc2557da0daf7f15a448`. The ISO and checksum remain preserved in `dist/`.
 
 Download the verified BUILD 04.1 image from the [FALIZ OS BUILD 04.1 release page](https://github.com/gamesiteonline/faliz-os/releases/tag/v0.4.1).
 
@@ -80,13 +91,13 @@ Release maintainers can create a bundle with `scripts/create-update-bundle.sh VE
 
 ## Install and boot FALIZ OS from a USB drive
 
-BUILD 03 is a bootable live ISO. The steps below create a USB device that boots FALIZ OS so you can test the desktop on a PC without immediately changing the computer's internal disk.
+BUILD 07 is a bootable live ISO. The steps below create a USB device that boots FALIZ OS so you can test the desktop on a PC without immediately changing the computer's internal disk.
 
 ### What you need
 
 - A 64-bit PC or laptop with at least 4 GB RAM recommended.
 - A USB drive with at least 8 GB capacity. Everything on this drive will be erased.
-- The FALIZ OS BUILD 03 ISO.
+- The FALIZ OS BUILD 07 ISO.
 - Either **Rufus** on Windows or **Ventoy** on Windows/Linux.
 - A backup of important files. Never select a drive containing files you need to keep.
 
@@ -95,7 +106,7 @@ BUILD 03 is a bootable live ISO. The steps below create a USB device that boots 
 1. Download and install Rufus from [rufus.ie](https://rufus.ie/).
 2. Insert the USB drive into the PC.
 3. Open Rufus. Under **Device**, carefully select the correct USB drive.
-4. Click **SELECT** and choose `faliz-os-build-03-live-amd64.iso`.
+4. Click **SELECT** and choose `faliz-os-build-07-live-amd64.iso`.
 5. For most modern computers, use **GPT** and **UEFI**. For older BIOS-only computers, use the option appropriate for that computer.
 6. Keep the recommended file-system settings, then click **START**.
 7. If Rufus asks whether to write in ISO Image mode or DD Image mode, choose the recommended default first. If the USB does not boot, recreate it using the other mode.
@@ -110,7 +121,7 @@ BUILD 03 is a bootable live ISO. The steps below create a USB device that boots 
 2. Run Ventoy2Disk and select the correct USB drive. Ventoy will erase the selected drive during installation.
 3. Click **Install** and confirm the warnings.
 4. After Ventoy finishes, open the new Ventoy USB drive in the file manager.
-5. Copy `faliz-os-build-03-live-amd64.iso` directly onto the USB drive. Do not extract the ISO.
+5. Copy `faliz-os-build-07-live-amd64.iso` directly onto the USB drive. Do not extract the ISO.
 6. Safely eject the USB and connect it to the target PC.
 7. Restart the PC and open its boot menu using the manufacturer's boot key.
 8. Select the Ventoy USB, choose the FALIZ OS ISO from the Ventoy menu, and boot it.
@@ -123,7 +134,7 @@ BUILD 04.1 provides the graphical workflow and a guarded backend for partitionin
 
 ## Verification and project status
 
-The BUILD 03 ISO has been checked as a bootable ISO 9660 image with an El Torito BIOS entry and isohybrid MBR. Native validation passed for the FALIZ shell, FALIZ Settings, packaging, and release tooling. A QEMU software-emulated smoke test completed; KVM, VirtualBox, and physical hardware validation were not available in the build environment.
+BUILD 07 has been checked as a bootable ISO 9660 image with an El Torito BIOS entry and isohybrid metadata. Native validation passed for the FALIZ shell, FALIZ Settings, KDE packaging, and release tooling. A bounded headless QEMU smoke test kept the ISO running until timeout; complete graphical Plasma, KVM, VirtualBox, and physical hardware validation remain pending.
 
 The project remains an active engineering foundation. A dedicated graphical login/display manager, full graphical installer, persistent Settings backend, complete native replacements for every integrated Debian application, and broader hardware validation remain future work.
 

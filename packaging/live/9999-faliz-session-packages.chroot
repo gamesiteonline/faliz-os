@@ -1,12 +1,11 @@
 #!/bin/sh
 set -eu
 
-# live-build installs temporary ISO tooling late in the build and may run
-# autoremove. Keep the actual FALIZ desktop session packages manual.
-apt-mark manual sway swaybg mako-notifier xdg-desktop-portal-gtk dbus-user-session policykit-1 flatpak
+# Keep the KDE Plasma session and hardware controls in the final live image.
+apt-mark manual plasma-desktop plasma-workspace-wayland kwin-wayland sddm \
+  plasma-nm bluedevil plasma-pa powerdevil systemsettings \
+  xdg-desktop-portal-kde network-manager bluez
 
-# live-build does not always run package post-install enablement in the final
-# image. Make the graphical live session deterministic instead of falling back
-# to the automatic tty login.
 mkdir -p /etc/systemd/system/graphical.target.wants
-ln -sf /lib/systemd/system/greetd.service /etc/systemd/system/graphical.target.wants/greetd.service
+ln -sf /lib/systemd/system/sddm.service /etc/systemd/system/graphical.target.wants/sddm.service
+rm -f /etc/systemd/system/graphical.target.wants/greetd.service

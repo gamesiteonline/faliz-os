@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+# Package archives are needed during installation but not in the finished live
+# image. Removing them before binary image creation keeps BUILD 07 within the
+# sandbox disk budget without removing any installed package.
+rm -f /var/cache/apt/archives/*.deb
+rm -f /var/cache/apt/archives/partial/*
+rm -rf /var/lib/apt/lists/*
+mkdir -p /var/lib/apt/lists/partial
+
+exit 0

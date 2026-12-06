@@ -78,8 +78,7 @@ static void launch_calculator(GtkButton *button, gpointer user_data) {
 
 static void launch_calendar(GtkButton *button, gpointer user_data) {
     (void)button;
-    /* Prefer native Wayland to avoid the fragile XWayland resize path. */
-    launch_command(user_data, "env GDK_BACKEND=wayland gnome-calendar", "Calendar");
+    launch_command(user_data, "korganizer", "Calendar");
 }
 
 static void launch_network(GtkButton *button, gpointer user_data) {
@@ -151,14 +150,14 @@ static void select_workspace(GtkButton *button, gpointer user_data) {
     FalizShell *shell = user_data;
     const char *workspace = gtk_button_get_label(button);
     shell->active_workspace = (guint)g_ascii_strtoull(workspace, NULL, 10);
-    char *command = g_strdup_printf("swaymsg workspace number %u", shell->active_workspace);
+    char *command = g_strdup_printf("qdbus6 org.kde.KWin /KWin org.kde.KWin.setCurrentDesktop %u", shell->active_workspace);
     GError *error = NULL;
     if (!g_spawn_command_line_sync(command, NULL, NULL, NULL, &error)) {
         show_toast(shell, "Could not switch workspace");
         g_clear_error(&error);
     }
     g_free(command);
-    char *status = g_strdup_printf("Workspace %u   •   Wayland session", shell->active_workspace);
+    char *status = g_strdup_printf("Workspace %u   •   KDE Plasma session", shell->active_workspace);
     gtk_label_set_text(GTK_LABEL(shell->workspace_status), status);
     show_toast(shell, "Workspace selected");
     g_free(status);
@@ -271,7 +270,7 @@ static void activate(GApplication *app, gpointer user_data) {
     gtk_widget_add_css_class(brand, "brand");
     gtk_box_append(GTK_BOX(top), brand);
 
-    shell.workspace_status = gtk_label_new("Workspace 1   •   Wayland session");
+    shell.workspace_status = gtk_label_new("Workspace 1   •   KDE Plasma session");
     gtk_widget_add_css_class(shell.workspace_status, "muted");
     gtk_widget_set_hexpand(shell.workspace_status, TRUE);
     gtk_widget_set_halign(shell.workspace_status, GTK_ALIGN_CENTER);
@@ -307,7 +306,7 @@ static void activate(GApplication *app, gpointer user_data) {
     gtk_widget_add_css_class(sub, "subtitle");
     gtk_box_append(GTK_BOX(content), sub);
 
-    GtkWidget *hint = gtk_label_new("FALIZ BUILD 04  •  sway Wayland session  •  safe installer preview");
+    GtkWidget *hint = gtk_label_new("FALIZ BUILD 07  •  KDE Plasma Wayland  •  safe installer preview");
     gtk_widget_add_css_class(hint, "session-hint");
     gtk_box_append(GTK_BOX(content), hint);
 
@@ -343,7 +342,7 @@ static void activate(GApplication *app, gpointer user_data) {
 
 int main(int argc, char **argv) {
     if (argc > 1 && g_strcmp0(argv[1], "--version") == 0) {
-        g_print("FALIZ OS shell BUILD 04.1 0.4.1\n");
+        g_print("FALIZ OS shell BUILD 07 KDE 0.7.0\n");
         return 0;
     }
     AdwApplication *app = adw_application_new(APP_ID, G_APPLICATION_DEFAULT_FLAGS);

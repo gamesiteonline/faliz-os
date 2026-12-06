@@ -11,7 +11,7 @@
 #include <unistd.h>
 
 #define APP_ID "com.faliz.OS.Apps"
-#define VERSION "FALIZ native apps BUILD 04.1 0.4.1"
+#define VERSION "FALIZ native apps BUILD 07 KDE 0.7.0"
 
 typedef enum {
     APP_FILES,
@@ -497,7 +497,7 @@ static void activate(GApplication *application, gpointer user_data) {
     gtk_window_set_default_size(GTK_WINDOW(app->window), 820, 600);
     GtkWidget *root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     GtkWidget *header = adw_header_bar_new();
-    GtkWidget *window_title = adw_window_title_new(mode_title(app->mode), "FALIZ OS BUILD 04.1");
+    GtkWidget *window_title = adw_window_title_new(mode_title(app->mode), "FALIZ OS BUILD 07 KDE");
     adw_header_bar_set_title_widget(ADW_HEADER_BAR(header), window_title);
     gtk_box_append(GTK_BOX(root), header);
     app->body = gtk_box_new(GTK_ORIENTATION_VERTICAL, 18);

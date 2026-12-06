@@ -1,0 +1,10 @@
+[Desktop Entry]
+DefaultProfile=FALIZ.profile
+
+[Favorite Profiles]
+Favorites=FALIZ.profile
+
+[Profile FALIZ.profile]
+Name=FALIZ
+ColorScheme=BlackOnRandomLight
+Command=/bin/bash
