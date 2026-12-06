@@ -7,16 +7,19 @@
 window#waybar {
   background: rgba(11, 11, 18, 0.94);
   color: #f6f2ff;
+  border-bottom: 1px solid rgba(177, 146, 255, 0.16);
 }
 #workspaces button {
   color: #aaa3c6;
-  padding: 0 10px;
+  padding: 0 9px;
+  margin: 4px 2px;
+  border-radius: 8px;
 }
 #workspaces button.focused {
   color: #ffffff;
   background: #4d2d91;
 }
-#clock, #network, #pulseaudio, #battery, #custom-updates, #tray, #custom-lock, #custom-power {
+#clock, #network, #custom-bluetooth, #pulseaudio, #battery, #custom-updates, #tray, #custom-lock, #custom-power {
   padding: 0 10px;
   margin: 4px 2px;
   border-radius: 8px;
@@ -27,5 +30,7 @@ window#waybar {
 #custom-updates.available { color: #8ff0b5; }
 #custom-updates.pending { color: #ffd37d; }
 #network.disconnected { color: #ff9b9b; }
+#custom-bluetooth.on { color: #9bdcff; }
+#custom-bluetooth.off { color: #aaa3c6; }
 #battery.warning { color: #ffd37d; }
 #battery.critical { color: #ff8585; }

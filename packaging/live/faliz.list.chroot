@@ -26,6 +26,7 @@ waybar
 udisks2
 pavucontrol
 blueman
+bluez
 network-manager-gnome
 firefox-esr
 gnome-calculator

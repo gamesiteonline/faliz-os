@@ -1,5 +1,6 @@
 #include <adwaita.h>
 #include <gtk/gtk.h>
+#include <pango/pango.h>
 
 #define APP_ID "com.faliz.OS.Shell"
 
@@ -77,7 +78,18 @@ static void launch_calculator(GtkButton *button, gpointer user_data) {
 
 static void launch_calendar(GtkButton *button, gpointer user_data) {
     (void)button;
-    launch_command(user_data, "gnome-calendar", "Calendar");
+    /* Prefer native Wayland to avoid the fragile XWayland resize path. */
+    launch_command(user_data, "env GDK_BACKEND=wayland gnome-calendar", "Calendar");
+}
+
+static void launch_network(GtkButton *button, gpointer user_data) {
+    (void)button;
+    launch_command(user_data, "nm-connection-editor", "Network settings");
+}
+
+static void launch_bluetooth(GtkButton *button, gpointer user_data) {
+    (void)button;
+    launch_command(user_data, "blueman-manager", "Bluetooth settings");
 }
 
 static void launch_notes(GtkButton *button, gpointer user_data) {
@@ -139,6 +151,13 @@ static void select_workspace(GtkButton *button, gpointer user_data) {
     FalizShell *shell = user_data;
     const char *workspace = gtk_button_get_label(button);
     shell->active_workspace = (guint)g_ascii_strtoull(workspace, NULL, 10);
+    char *command = g_strdup_printf("swaymsg workspace number %u", shell->active_workspace);
+    GError *error = NULL;
+    if (!g_spawn_command_line_sync(command, NULL, NULL, NULL, &error)) {
+        show_toast(shell, "Could not switch workspace");
+        g_clear_error(&error);
+    }
+    g_free(command);
     char *status = g_strdup_printf("Workspace %u   •   Wayland session", shell->active_workspace);
     gtk_label_set_text(GTK_LABEL(shell->workspace_status), status);
     show_toast(shell, "Workspace selected");
@@ -164,6 +183,8 @@ static GtkWidget *app_button(const char *label, const char *icon, GCallback call
     gtk_widget_add_css_class(button, "launcher-item");
     gtk_widget_set_halign(text, GTK_ALIGN_START);
     gtk_widget_set_hexpand(text, TRUE);
+    gtk_label_set_ellipsize(GTK_LABEL(text), PANGO_ELLIPSIZE_END);
+    gtk_label_set_single_line_mode(GTK_LABEL(text), TRUE);
     gtk_box_append(GTK_BOX(box), image);
     gtk_box_append(GTK_BOX(box), text);
     gtk_button_set_child(GTK_BUTTON(button), box);
@@ -206,8 +227,11 @@ static GtkWidget *build_launcher(FalizShell *shell) {
     gtk_box_append(GTK_BOX(box), app_button("Image Viewer", "image-x-generic-symbolic", G_CALLBACK(launch_images), shell));
     gtk_widget_add_css_class(box, "launcher-popover");
     GtkWidget *scroll = gtk_scrolled_window_new();
-    gtk_scrolled_window_set_min_content_height(GTK_SCROLLED_WINDOW(scroll), 420);
-    gtk_scrolled_window_set_max_content_height(GTK_SCROLLED_WINDOW(scroll), 560);
+    gtk_scrolled_window_set_min_content_width(GTK_SCROLLED_WINDOW(scroll), 340);
+    gtk_scrolled_window_set_max_content_width(GTK_SCROLLED_WINDOW(scroll), 380);
+    gtk_scrolled_window_set_min_content_height(GTK_SCROLLED_WINDOW(scroll), 360);
+    gtk_scrolled_window_set_max_content_height(GTK_SCROLLED_WINDOW(scroll), 500);
+    gtk_scrolled_window_set_propagate_natural_width(GTK_SCROLLED_WINDOW(scroll), TRUE);
     gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(scroll), box);
     gtk_popover_set_child(GTK_POPOVER(popover), scroll);
     return popover;
@@ -303,6 +327,8 @@ static void activate(GApplication *app, gpointer user_data) {
     gtk_box_append(GTK_BOX(dock), dock_button("Browser", "web-browser-symbolic", G_CALLBACK(launch_browser), &shell));
     gtk_box_append(GTK_BOX(dock), dock_button("Settings", "preferences-system-symbolic", G_CALLBACK(launch_settings), &shell));
     gtk_box_append(GTK_BOX(dock), dock_button("Installer", "drive-harddisk-symbolic", G_CALLBACK(launch_installer), &shell));
+    gtk_box_append(GTK_BOX(dock), dock_button("Network", "network-wireless-symbolic", G_CALLBACK(launch_network), &shell));
+    gtk_box_append(GTK_BOX(dock), dock_button("Bluetooth", "bluetooth-symbolic", G_CALLBACK(launch_bluetooth), &shell));
 
     GtkWidget *theme = gtk_switch_new();
     gtk_widget_set_tooltip_text(theme, "Toggle light theme");

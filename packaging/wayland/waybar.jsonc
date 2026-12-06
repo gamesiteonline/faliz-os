@@ -4,14 +4,17 @@
   "height": 34,
   "modules-left": ["sway/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": ["network", "pulseaudio", "battery", "custom/updates", "tray", "custom/lock", "custom/power"],
+  "modules-right": ["network", "custom/bluetooth", "pulseaudio", "battery", "custom/updates", "tray", "custom/lock", "custom/power"],
   "sway/workspaces": {
     "disable-scroll": true,
     "all-outputs": true,
-    "format": "{name}"
+    "format": "{icon} {name}",
+    "format-icons": { "default": "", "focused": "", "urgent": "" },
+    "on-click": "swaymsg workspace number {name}"
   },
   "clock": { "format": "{:%a  %H:%M}", "tooltip-format": "{:%Y-%m-%d %H:%M:%S}" },
-  "network": { "format-wifi": "  {essid}", "format-ethernet": "󰈀  {ifname}", "format-disconnected": "󰤭  Offline", "tooltip-format": "{ifname}: {ipaddr}/{cidr}" },
+  "network": { "format-wifi": "  {essid}", "format-ethernet": "󰈀  {ifname}", "format-disconnected": "󰤭  Offline", "tooltip-format": "{ifname}: {ipaddr}/{cidr}", "on-click": "nm-connection-editor", "on-click-right": "sh -c 'if nmcli radio wifi | grep -q enabled; then nmcli radio wifi off; else nmcli radio wifi on; fi'" },
+  "custom/bluetooth": { "exec": "if bluetoothctl show 2>/dev/null | grep -q 'Powered: yes'; then printf '{\"text\":\"󰂯  On\",\"class\":\"on\"}'; else printf '{\"text\":\"󰂲  Off\",\"class\":\"off\"}'; fi", "return-type": "json", "interval": 5, "on-click": "blueman-manager", "on-click-right": "bluetoothctl power on 2>/dev/null || true" },
   "pulseaudio": { "format": "{icon}  {volume}%", "format-muted": "󰝟  Muted", "format-icons": ["󰕿", "󰖀", "󰕾"], "on-click": "pavucontrol" },
   "battery": { "format": "{icon}  {capacity}%", "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"] },
   "custom/updates": { "exec": "faliz-update --status", "return-type": "json", "interval": 300, "on-click": "faliz-app --app updater", "on-click-right": "faliz-update --check", "signal": 8 },
