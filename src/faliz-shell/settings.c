@@ -60,7 +60,7 @@ static void activate(GApplication *application, gpointer user_data) {
 
     AdwPreferencesGroup *session_group = ADW_PREFERENCES_GROUP(adw_preferences_group_new());
     adw_preferences_group_set_title(session_group, "FALIZ session");
-    adw_preferences_group_set_description(session_group, "Current desktop integration status.");
+    adw_preferences_group_set_description(session_group, "KDE Plasma owns the panel, launcher, workspaces, notifications, and system tray.");
     adw_preferences_page_add(system, session_group);
 
     AdwActionRow *compositor = ADW_ACTION_ROW(adw_action_row_new());
@@ -71,7 +71,7 @@ static void activate(GApplication *application, gpointer user_data) {
 
     AdwActionRow *workspaces = ADW_ACTION_ROW(adw_action_row_new());
     adw_preferences_row_set_title(ADW_PREFERENCES_ROW(workspaces), "Virtual workspaces");
-    adw_action_row_set_subtitle(workspaces, "4 configured desktop workspace slots");
+    adw_action_row_set_subtitle(workspaces, "KDE Plasma manages virtual desktops and workspace switching");
     adw_preferences_group_add(session_group, GTK_WIDGET(workspaces));
 
     AdwPreferencesGroup *hardware = ADW_PREFERENCES_GROUP(adw_preferences_group_new());

@@ -25,8 +25,11 @@ grep -qx 'bluez' "$ROOT/packaging/live/faliz.list.chroot"
 grep -qx 'plasma-desktop' "$ROOT/packaging/live/faliz.list.chroot"
 grep -qx 'sddm' "$ROOT/packaging/live/faliz.list.chroot"
 grep -q 'plasmawayland.desktop' "$ROOT/packaging/kde/sddm.conf"
-grep -q 'qdbus6 org.kde.KWin' "$ROOT/src/faliz-shell/main.c"
-grep -q 'korganizer' "$ROOT/src/faliz-shell/main.c"
+grep -q 'KDE manages panels, workspaces, and system controls' "$ROOT/src/faliz-shell/main.c"
+if grep -qE 'workspace-button|dock-button|launch_network|launch_bluetooth' "$ROOT/src/faliz-shell/main.c"; then
+  echo 'duplicate custom desktop controls remain in the FALIZ shell' >&2
+  exit 1
+fi
 python3 -m py_compile "$ROOT/src/faliztube/faliztube.py"
 sh -n "$ROOT/packaging/live/faliz-update"
 bash -n "$ROOT/scripts/create-update-bundle.sh"

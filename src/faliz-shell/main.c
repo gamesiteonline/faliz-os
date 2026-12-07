@@ -6,10 +6,7 @@
 
 typedef struct {
     GtkWidget *root;
-    GtkWidget *clock;
-    GtkWidget *workspace_status;
     AdwToastOverlay *toasts;
-    guint active_workspace;
 } FalizShell;
 
 static void show_toast(FalizShell *shell, const char *message) {
@@ -81,16 +78,6 @@ static void launch_calendar(GtkButton *button, gpointer user_data) {
     launch_command(user_data, "korganizer", "Calendar");
 }
 
-static void launch_network(GtkButton *button, gpointer user_data) {
-    (void)button;
-    launch_command(user_data, "nm-connection-editor", "Network settings");
-}
-
-static void launch_bluetooth(GtkButton *button, gpointer user_data) {
-    (void)button;
-    launch_command(user_data, "blueman-manager", "Bluetooth settings");
-}
-
 static void launch_notes(GtkButton *button, gpointer user_data) {
     (void)button;
     launch_command(user_data, "faliz-app --app notes", "FALIZ Notes");
@@ -136,44 +123,6 @@ static void launch_images(GtkButton *button, gpointer user_data) {
     launch_command(user_data, "eog", "Image Viewer");
 }
 
-static gboolean update_clock(gpointer user_data) {
-    FalizShell *shell = user_data;
-    GDateTime *now = g_date_time_new_now_local();
-    char *text = g_date_time_format(now, "%a  %H:%M");
-    gtk_label_set_text(GTK_LABEL(shell->clock), text);
-    g_free(text);
-    g_date_time_unref(now);
-    return G_SOURCE_CONTINUE;
-}
-
-static void select_workspace(GtkButton *button, gpointer user_data) {
-    FalizShell *shell = user_data;
-    const char *workspace = gtk_button_get_label(button);
-    shell->active_workspace = (guint)g_ascii_strtoull(workspace, NULL, 10);
-    char *command = g_strdup_printf("qdbus6 org.kde.KWin /KWin org.kde.KWin.setCurrentDesktop %u", shell->active_workspace);
-    GError *error = NULL;
-    if (!g_spawn_command_line_sync(command, NULL, NULL, NULL, &error)) {
-        show_toast(shell, "Could not switch workspace");
-        g_clear_error(&error);
-    }
-    g_free(command);
-    char *status = g_strdup_printf("Workspace %u   •   KDE Plasma session", shell->active_workspace);
-    gtk_label_set_text(GTK_LABEL(shell->workspace_status), status);
-    show_toast(shell, "Workspace selected");
-    g_free(status);
-}
-
-static void toggle_theme(GtkSwitch *toggle, GParamSpec *pspec, gpointer user_data) {
-    (void)pspec;
-    FalizShell *shell = user_data;
-    gboolean light = gtk_switch_get_active(toggle);
-    if (light)
-        gtk_widget_add_css_class(shell->root, "light-theme");
-    else
-        gtk_widget_remove_css_class(shell->root, "light-theme");
-    show_toast(shell, light ? "Light theme enabled" : "Dark theme enabled");
-}
-
 static GtkWidget *app_button(const char *label, const char *icon, GCallback callback, gpointer data) {
     GtkWidget *button = gtk_button_new();
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
@@ -188,16 +137,6 @@ static GtkWidget *app_button(const char *label, const char *icon, GCallback call
     gtk_box_append(GTK_BOX(box), text);
     gtk_button_set_child(GTK_BUTTON(button), box);
     g_signal_connect(button, "clicked", callback, data);
-    return button;
-}
-
-static GtkWidget *dock_button(const char *label, const char *icon, GCallback callback, gpointer data) {
-    GtkWidget *button = gtk_button_new();
-    gtk_button_set_icon_name(GTK_BUTTON(button), icon);
-    gtk_widget_set_tooltip_text(button, label);
-    gtk_widget_add_css_class(button, "dock-button");
-    if (callback)
-        g_signal_connect(button, "clicked", callback, data);
     return button;
 }
 
@@ -239,8 +178,6 @@ static GtkWidget *build_launcher(FalizShell *shell) {
 static void activate(GApplication *app, gpointer user_data) {
     (void)user_data;
     static FalizShell shell = {0};
-    shell.active_workspace = 1;
-
     GtkCssProvider *css = gtk_css_provider_new();
     const char *css_path = g_file_test("/usr/share/faliz/faliz.css", G_FILE_TEST_EXISTS)
         ? "/usr/share/faliz/faliz.css"
@@ -262,36 +199,6 @@ static void activate(GApplication *app, gpointer user_data) {
     adw_toast_overlay_set_child(shell.toasts, shell.root);
     adw_application_window_set_content(ADW_APPLICATION_WINDOW(window), GTK_WIDGET(shell.toasts));
 
-    GtkWidget *top = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
-    gtk_widget_add_css_class(top, "topbar");
-    gtk_box_append(GTK_BOX(shell.root), top);
-
-    GtkWidget *brand = gtk_label_new("FALIZ");
-    gtk_widget_add_css_class(brand, "brand");
-    gtk_box_append(GTK_BOX(top), brand);
-
-    shell.workspace_status = gtk_label_new("Workspace 1   •   KDE Plasma session");
-    gtk_widget_add_css_class(shell.workspace_status, "muted");
-    gtk_widget_set_hexpand(shell.workspace_status, TRUE);
-    gtk_widget_set_halign(shell.workspace_status, GTK_ALIGN_CENTER);
-    gtk_box_append(GTK_BOX(top), shell.workspace_status);
-
-    shell.clock = gtk_label_new("");
-    gtk_widget_add_css_class(shell.clock, "clock");
-    gtk_box_append(GTK_BOX(top), shell.clock);
-
-    GtkWidget *workspace_bar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_widget_add_css_class(workspace_bar, "workspace-bar");
-    gtk_widget_set_halign(workspace_bar, GTK_ALIGN_CENTER);
-    gtk_box_append(GTK_BOX(shell.root), workspace_bar);
-    for (int i = 1; i <= 4; i++) {
-        char label[2] = {(char)('0' + i), '\0'};
-        GtkWidget *button = gtk_button_new_with_label(label);
-        gtk_widget_add_css_class(button, "workspace-button");
-        g_signal_connect(button, "clicked", G_CALLBACK(select_workspace), &shell);
-        gtk_box_append(GTK_BOX(workspace_bar), button);
-    }
-
     GtkWidget *content = gtk_box_new(GTK_ORIENTATION_VERTICAL, 18);
     gtk_widget_add_css_class(content, "content-panel");
     gtk_widget_set_vexpand(content, TRUE);
@@ -306,37 +213,10 @@ static void activate(GApplication *app, gpointer user_data) {
     gtk_widget_add_css_class(sub, "subtitle");
     gtk_box_append(GTK_BOX(content), sub);
 
-    GtkWidget *hint = gtk_label_new("FALIZ BUILD 07  •  KDE Plasma Wayland  •  safe installer preview");
+    GtkWidget *hint = gtk_label_new("Ubuntu 24.04 LTS  •  KDE Plasma Wayland  •  KDE manages panels, workspaces, and system controls");
     gtk_widget_add_css_class(hint, "session-hint");
     gtk_box_append(GTK_BOX(content), hint);
 
-    GtkWidget *dock = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
-    gtk_widget_add_css_class(dock, "dock");
-    gtk_widget_set_halign(dock, GTK_ALIGN_CENTER);
-    gtk_box_append(GTK_BOX(shell.root), dock);
-
-    GtkWidget *launcher_button = gtk_menu_button_new();
-    gtk_menu_button_set_label(GTK_MENU_BUTTON(launcher_button), "Applications");
-    gtk_menu_button_set_icon_name(GTK_MENU_BUTTON(launcher_button), "view-grid-symbolic");
-    gtk_widget_add_css_class(launcher_button, "launcher-button");
-    gtk_menu_button_set_popover(GTK_MENU_BUTTON(launcher_button), build_launcher(&shell));
-    gtk_box_append(GTK_BOX(dock), launcher_button);
-    gtk_box_append(GTK_BOX(dock), dock_button("Files", "folder-symbolic", G_CALLBACK(launch_files), &shell));
-    gtk_box_append(GTK_BOX(dock), dock_button("Terminal", "utilities-terminal-symbolic", G_CALLBACK(launch_terminal), &shell));
-    gtk_box_append(GTK_BOX(dock), dock_button("Browser", "web-browser-symbolic", G_CALLBACK(launch_browser), &shell));
-    gtk_box_append(GTK_BOX(dock), dock_button("Settings", "preferences-system-symbolic", G_CALLBACK(launch_settings), &shell));
-    gtk_box_append(GTK_BOX(dock), dock_button("Installer", "drive-harddisk-symbolic", G_CALLBACK(launch_installer), &shell));
-    gtk_box_append(GTK_BOX(dock), dock_button("Network", "network-wireless-symbolic", G_CALLBACK(launch_network), &shell));
-    gtk_box_append(GTK_BOX(dock), dock_button("Bluetooth", "bluetooth-symbolic", G_CALLBACK(launch_bluetooth), &shell));
-
-    GtkWidget *theme = gtk_switch_new();
-    gtk_widget_set_tooltip_text(theme, "Toggle light theme");
-    gtk_widget_add_css_class(theme, "theme-switch");
-    g_signal_connect(theme, "notify::active", G_CALLBACK(toggle_theme), &shell);
-    gtk_box_append(GTK_BOX(dock), theme);
-
-    update_clock(&shell);
-    g_timeout_add_seconds(30, update_clock, &shell);
     gtk_window_present(GTK_WINDOW(window));
 }
 

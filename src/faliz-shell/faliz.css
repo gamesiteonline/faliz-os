@@ -7,24 +7,6 @@
   background: radial-gradient(circle at 50% 5%, #eee5ff 0%, #d9e9ff 48%, #f9f8ff 100%);
   color: #1e1730;
 }
-.topbar {
-  padding: 10px 20px;
-  background: rgba(10, 10, 18, .72);
-  border-bottom: 1px solid rgba(205, 180, 255, .10);
-  box-shadow: 0 4px 18px rgba(0,0,0,.12);
-}
-.light-theme .topbar { background: rgba(255,255,255,.72); border-bottom-color: rgba(85,65,140,.10); }
-.brand { font-size: 18px; font-weight: 800; letter-spacing: 6px; color: #caa7ff; }
-.light-theme .brand { color: #7044c8; }
-.muted { color: rgba(247,244,255,.66); font-size: 13px; letter-spacing: .2px; }
-.light-theme .muted { color: rgba(30,23,48,.62); }
-.clock { color: #e7d8ff; font-weight: 600; }
-.light-theme .clock { color: #5232a4; }
-.workspace-bar { padding: 10px 0 0; }
-.workspace-button { min-width: 38px; min-height: 30px; border-radius: 9px; background: rgba(160,112,255,.14); color: #ded0ff; transition: background 120ms ease, box-shadow 120ms ease; }
-.workspace-button:hover { background: rgba(160,112,255,.32); }
-.workspace-button:focus-visible { outline: 2px solid #d4b5ff; outline-offset: 2px; }
-.light-theme .workspace-button { color: #50329a; background: rgba(112,76,210,.12); }
 .content { transition: opacity 240ms ease; }
 .content-panel { width: 86vw; max-width: 900px; padding: clamp(24px, 5vw, 52px); border: 1px solid rgba(216,190,255,.10); border-radius: 24px; background: rgba(16,13,28,.18); box-shadow: 0 24px 70px rgba(0,0,0,.12); }
 .light-theme .content-panel { border-color: rgba(92,64,160,.10); background: rgba(255,255,255,.20); box-shadow: 0 24px 70px rgba(75,52,130,.08); }
@@ -33,26 +15,6 @@
 .light-theme .subtitle { color: rgba(30,23,48,.64); }
 .session-hint { color: rgba(195,170,255,.72); font-size: 12px; letter-spacing: 1px; }
 .light-theme .session-hint { color: rgba(78,46,150,.72); }
-.dock {
-  margin: 0 0 16px 0;
-  max-width: 94vw;
-  overflow-x: auto;
-  padding: 10px 12px;
-  background: rgba(28, 24, 44, .84);
-  border: 1px solid rgba(218, 193, 255, .20);
-  border-radius: 22px;
-  box-shadow: 0 14px 45px rgba(0,0,0,.30);
-  transition: background 280ms ease, transform 220ms ease;
-}
-.dock:hover { transform: translateY(-3px); }
-.light-theme .dock { background: rgba(255,255,255,.72); border-color: rgba(100,70,180,.20); box-shadow: 0 14px 40px rgba(75,52,130,.18); }
-.launcher-button, .dock-button { min-height: 42px; border-radius: 14px; background: rgba(160,112,255,.14); color: #f4efff; transition: background 180ms ease, transform 180ms ease; }
-.launcher-button { padding: 0 15px; }
-.dock-button { min-width: 42px; }
-.launcher-button:hover, .dock-button:hover { background: rgba(160,112,255,.34); transform: translateY(-3px); }
-.launcher-button:focus-visible, .dock-button:focus-visible, .theme-switch:focus-visible { outline: 2px solid #d4b5ff; outline-offset: 2px; }
-.light-theme .launcher-button, .light-theme .dock-button { color: #3b246e; background: rgba(112,76,210,.12); }
-.theme-switch { margin-left: 8px; }
 .launcher-popover { min-width: 320px; padding: 10px; background: #171322; }
 .launcher-heading { color: #caa7ff; font-weight: 800; padding: 4px 8px 10px; }
 .launcher-item { min-height: 40px; padding: 4px 8px; border-radius: 9px; color: #f4efff; }
